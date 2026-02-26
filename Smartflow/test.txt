@@ -1,0 +1,4 @@
+python main.py --mode bot   run bot
+
+
+taskkill /IM python.exe /F Kill bot 
