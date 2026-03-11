@@ -1,6 +1,6 @@
 import queue
 import time
-from services.telegram import send_telegram_message
+from services.telegram_service import send_telegram_message
 
 # Shared dictionary to store input queues for active jobs
 # Key: chat_id, Value: queue.Queue

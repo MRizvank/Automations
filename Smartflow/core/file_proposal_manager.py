@@ -2,7 +2,7 @@ import os
 import json
 from datetime import datetime
 
-FILE_PROPOSAL_FILE = "memory_store/file_proposals.json"
+FILE_PROPOSAL_FILE = "data/file_proposals.json"
 
 def save_file_proposal(action_data):
     proposal = {

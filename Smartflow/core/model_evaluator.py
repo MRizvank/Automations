@@ -1,4 +1,4 @@
-from core.utils import log
+from core.logger import log
 
 SYSTEM_SPEC = {
     "ram_gb": 16,

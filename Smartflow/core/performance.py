@@ -1,35 +1,51 @@
+# core/performance.py
+
 import json
 import os
-from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-BASE_PATH = os.path.join(BASE_DIR, "logs")
-FILE_PATH = os.path.join(BASE_PATH, "daily.json")
-
-
-def _ensure():
-    if not os.path.exists(BASE_PATH):
-        os.makedirs(BASE_PATH)
-
-    if not os.path.exists(FILE_PATH):
-        with open(FILE_PATH, "w") as f:
-            json.dump([], f)
+PERFORMANCE_FILE = "data/performance.json"
 
 
 def save_daily_performance(entry):
-    _ensure()
 
-    with open(FILE_PATH, "r") as f:
-        data = json.load(f)
+    # Ensure file exists
+    if not os.path.exists(PERFORMANCE_FILE):
+        with open(PERFORMANCE_FILE, "w") as f:
+            json.dump([], f)
 
+    # Load existing data
+    with open(PERFORMANCE_FILE, "r") as f:
+        try:
+            data = json.load(f)
+        except json.JSONDecodeError:
+            data = []
+
+    # Ensure it's a list
+    if not isinstance(data, list):
+        data = []
+
+    # Append entry
     data.append(entry)
 
-    with open(FILE_PATH, "w") as f:
-        json.dump(data, f, indent=2)
+    # Save back
+    with open(PERFORMANCE_FILE, "w") as f:
+        json.dump(data, f, indent=4)
 
 
 def load_daily():
-    _ensure()
+    """
+    Load all stored performance entries.
+    """
+    if not os.path.exists(PERFORMANCE_FILE):
+        return []
 
-    with open(FILE_PATH, "r") as f:
-        return json.load(f)
+    with open(PERFORMANCE_FILE, "r") as f:
+        try:
+            data = json.load(f)
+        except json.JSONDecodeError:
+            return []
+
+    if not isinstance(data, list):
+        return []
+
+    return data

@@ -1,0 +1,16 @@
+{
+  "test_category": {
+    "test_key": {
+      "value": "test_value",
+      "learned_at": "2026-02-27T16:06:03.695303",
+      "confidence": 2
+    }
+  },
+  "test_cat": {
+    "test_key": {
+      "value": "test_value",
+      "learned_at": "2026-02-28T12:14:39.628289",
+      "confidence": 10
+    }
+  }
+}

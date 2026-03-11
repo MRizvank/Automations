@@ -2,7 +2,7 @@
 from core.market_scanner import fetch_market_updates
 from core.trend_evaluator import evaluate_trends
 from core.proposal_manager import save_proposal
-from services.telegram import send_telegram_message
+from services.telegram_service import send_telegram_message
 
 def run_daily_learning(chat_id):
 
@@ -17,11 +17,11 @@ def run_daily_learning(chat_id):
     proposal_id = save_proposal(evaluation)
 
     message = f"""
-📊 DAILY SMARTFLOW MARKET INSIGHT
+📊 DAILY RELAY MARKET INSIGHT
 
 Trend: {evaluation.get("top_trend")}
 
-Relevance: {evaluation.get("technical_relevance_to_smartflow")}
+Relevance: {evaluation.get("technical_relevance_to_relay")}
 Business Scope: {evaluation.get("business_opportunity")}
 Complexity: {evaluation.get("implementation_complexity")}
 

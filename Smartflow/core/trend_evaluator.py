@@ -1,5 +1,5 @@
 import json
-from services.llm import ask_llm
+from services.llm_service import ask_llm
 
 def evaluate_trends(articles):
 
@@ -10,7 +10,7 @@ Return STRICT JSON:
 
 {{
   "top_trend": "",
-  "technical_relevance_to_smartflow": "",
+  "technical_relevance_to_relay": "",
   "business_opportunity": "",
   "implementation_complexity": "low/medium/high",
   "recommended_action": ""

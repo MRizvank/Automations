@@ -1,0 +1,224 @@
+{
+  "timestamp": "2026-02-27 16:06:22",
+  "passed": 35,
+  "failed": 1,
+  "total_time_s": 19.05,
+  "results": [
+    {
+      "test": "Core Imports",
+      "status": "PASS",
+      "time_ms": 178,
+      "detail": "True"
+    },
+    {
+      "test": "System Monitor Import",
+      "status": "PASS",
+      "time_ms": 13,
+      "detail": "True"
+    },
+    {
+      "test": "Quick Status (cold)",
+      "status": "PASS",
+      "time_ms": 76,
+      "detail": "True"
+    },
+    {
+      "test": "Quick Status (cached)",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "Health Score Tiers",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "Format Status Message",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "Adaptive Learning Import",
+      "status": "PASS",
+      "time_ms": 1,
+      "detail": "True"
+    },
+    {
+      "test": "Record Interaction",
+      "status": "PASS",
+      "time_ms": 1,
+      "detail": "True"
+    },
+    {
+      "test": "Record & Retrieve Errors",
+      "status": "PASS",
+      "time_ms": 7,
+      "detail": "True"
+    },
+    {
+      "test": "Response Metrics & Best Model",
+      "status": "PASS",
+      "time_ms": 31,
+      "detail": "True"
+    },
+    {
+      "test": "Pattern Learning",
+      "status": "PASS",
+      "time_ms": 8,
+      "detail": "True"
+    },
+    {
+      "test": "Self Assessment",
+      "status": "PASS",
+      "time_ms": 1,
+      "detail": "True"
+    },
+    {
+      "test": "RAG Engine Import",
+      "status": "PASS",
+      "time_ms": 1,
+      "detail": "True"
+    },
+    {
+      "test": "RAG Text Chunking",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "RAG Embedding",
+      "status": "PASS",
+      "time_ms": 1932,
+      "detail": "True"
+    },
+    {
+      "test": "RAG Index Document",
+      "status": "FAIL",
+      "time_ms": 2563,
+      "detail": "False"
+    },
+    {
+      "test": "RAG Semantic Search",
+      "status": "PASS",
+      "time_ms": 825,
+      "detail": "True"
+    },
+    {
+      "test": "RAG Context Building",
+      "status": "PASS",
+      "time_ms": 826,
+      "detail": "True"
+    },
+    {
+      "test": "RAG Index Stats",
+      "status": "PASS",
+      "time_ms": 552,
+      "detail": "True"
+    },
+    {
+      "test": "ReAct Agent Import",
+      "status": "PASS",
+      "time_ms": 1,
+      "detail": "True"
+    },
+    {
+      "test": "ReAct Parse Response",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "ReAct Tool: search()",
+      "status": "PASS",
+      "time_ms": 810,
+      "detail": "True"
+    },
+    {
+      "test": "ReAct Tool: list_files()",
+      "status": "PASS",
+      "time_ms": 1,
+      "detail": "True"
+    },
+    {
+      "test": "ReAct Tool: read_file()",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "ReAct Tool: calculate()",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "ReAct Tool: system_status()",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "LLM Service Import",
+      "status": "PASS",
+      "time_ms": 2,
+      "detail": "True"
+    },
+    {
+      "test": "LLM Adaptive Enabled",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "LLM Coding Task Detection",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "LLM Concurrency Semaphore",
+      "status": "PASS",
+      "time_ms": 0,
+      "detail": "True"
+    },
+    {
+      "test": "Bot Router Import",
+      "status": "PASS",
+      "time_ms": 876,
+      "detail": "True"
+    },
+    {
+      "test": "Bot Menu (All Buttons)",
+      "status": "PASS",
+      "time_ms": 1,
+      "detail": "True"
+    },
+    {
+      "test": "Model Registry",
+      "status": "PASS",
+      "time_ms": 47,
+      "detail": "True"
+    },
+    {
+      "test": "Chat Memory",
+      "status": "PASS",
+      "time_ms": 15,
+      "detail": "True"
+    },
+    {
+      "test": "Performance System",
+      "status": "PASS",
+      "time_ms": 8,
+      "detail": "True"
+    },
+    {
+      "test": "Live LLM Response",
+      "status": "PASS",
+      "time_ms": 10267,
+      "detail": "True"
+    }
+  ]
+}

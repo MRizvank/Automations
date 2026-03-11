@@ -1,6 +1,139 @@
-[
-  {
-    "date": "TEST",
-    "status": "TEST_RUN"
-  }
-]
+{
+  "2026-02-27": [
+    {
+      "timestamp": "2026-02-27T12:46:51.063320",
+      "type": "info",
+      "content": " Memory optimization applied. Fresh daily logs started."
+    },
+    {
+      "timestamp": "2026-02-27T12:48:06.420321",
+      "type": "info",
+      "content": " Final system check: Dashboard, Interactivity, and Memory Optimization complete."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:27.456614",
+      "type": "info",
+      "content": "\ud83e\udd16 Starting Telegram Bot Control..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:27.473439",
+      "type": "info",
+      "content": "\ud83d\ude80 Smartflow AI Bot Started..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:31.626756",
+      "type": "info",
+      "content": "Message from 542785701: \ud83d\udcde Run Talktime"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:33.083499",
+      "type": "info",
+      "content": "Starting automation..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:35.177246",
+      "type": "info",
+      "content": "Opening login page..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:38.955555",
+      "type": "info",
+      "content": "Login successful"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:38.976465",
+      "type": "info",
+      "content": "Opening report page..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:40.016682",
+      "type": "info",
+      "content": "Last Updated: 2026-02-27 12:44:44"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:41.007307",
+      "type": "info",
+      "content": "Waiting for download..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:43.101939",
+      "type": "info",
+      "content": "Download complete."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:43.125467",
+      "type": "info",
+      "content": "Processing ZIP: C:\\Users\\Finsera\\Desktop\\git\\Automations\\smartflow\\reports\\tata_dapr_27-02-2026_27-02-2026__69a146050fa0c.zip"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:43.205889",
+      "type": "info",
+      "content": "report.xlsx created inside talktimereports folder"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:43.224181",
+      "type": "info",
+      "content": "Running data processing..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:43.285942",
+      "type": "info",
+      "content": "Creating styled Talktime report..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:43.323552",
+      "type": "info",
+      "content": "Threshold used: 25 minutes"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:43.358176",
+      "type": "info",
+      "content": "final_report.xlsx created successfully"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:46.645334",
+      "type": "info",
+      "content": "Automation completed successfully!"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:51.657603",
+      "type": "info",
+      "content": "Cleanup generated files..."
+    },
+    {
+      "timestamp": "2026-02-27T12:51:51.677991",
+      "type": "info",
+      "content": "Deleted: tata_dapr_27-02-2026_27-02-2026__69a146050fa0c.zip"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:51.697206",
+      "type": "info",
+      "content": "Deleted: tata_datewise_dapr_27-02-2026_27-02-2026_69a146050f7ef69a146050fa53.csv"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:51.715011",
+      "type": "error",
+      "content": "Could not delete C:\\Users\\Finsera\\Desktop\\git\\Automations\\smartflow\\reports\\report.xlsx: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Finsera\\\\Desktop\\\\git\\\\Automations\\\\smartflow\\\\reports\\\\report.xlsx'"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:51.733893",
+      "type": "info",
+      "content": "Deleted: talktimereport.xlsx"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:51.752029",
+      "type": "info",
+      "content": "Deleted: tata_dapr_27-02-2026_27-02-2026_69a146050fa67.csv"
+    },
+    {
+      "timestamp": "2026-02-27T12:51:51.769639",
+      "type": "info",
+      "content": "Cleanup completed."
+    },
+    {
+      "timestamp": "2026-02-27T13:04:09.375289",
+      "type": "info",
+      "content": "Message from 542785701: \ud83d\udcca System Status"
+    }
+  ]
+}

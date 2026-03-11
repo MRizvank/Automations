@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-02-28 12:41:51",
+  "version": "3.2.2",
+  "intelligence": {},
+  "reliability": {
+    "health_snapshots": 0
+  },
+  "web_status": "LIMITED (Offline/RAG only)",
+  "architecture": {
+    "core_module_count": 0,
+    "services_count": 0
+  }
+}

@@ -1,5 +1,5 @@
 import os
-from core.utils import log
+from core.logger import log
 
 ROOT_DIR = os.getcwd()
 

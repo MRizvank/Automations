@@ -1,0 +1,33 @@
+{
+  "title": "Page Not Found - Agentic Search",
+  "doc_type": "tutorial",
+  "summary": "Redirects to possible related pages or sections within Agentic Search documentation.",
+  "technology": "Agentic Search",
+  "category": "Getting Started",
+
+  "key_concepts": [
+    {
+      "name": "Langchain",
+      "description": "A concept possibly related to the core technology or a feature in Agentic Search, but not directly covered by this page.",
+      "usage": "Not explicitly stated how it is used."
+    }
+  ],
+
+  "code_examples": [],
+  
+  "api_endpoints": [],
+  
+  "cli_commands": [],
+  
+  "configuration": [],
+  
+  "classes_and_methods": [],
+  
+  "dependencies": [],
+  
+  "related_topics": ["Langchain", "Getting Started"],
+  
+  "best_practices": [],
+  
+  "version_info": null
+}

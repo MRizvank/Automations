@@ -1,0 +1,15 @@
+{
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "file": "tests\\test_text_utils.py",
+      "passed": true,
+      "stdout": "==================================================\nTESTING text_utils module\n==================================================\n--- slugify ---\n  PASS: basic\n  PASS: special chars\n  PASS: extra spaces\n  PASS: already slug\n  PASS: empty string\n  PASS: unicode strip\n--- truncate ---\n  PASS: short text\n  PASS: exact length\n  PASS: needs trim\n  PASS: custom suffix\n  PASS: empty\n--- word_count ---\n  PASS: normal\n  PASS: single word\n  PASS: empty\n  PASS: spaces only\n  PASS: multiline\n--- mask_sensitive ---\n  PASS: phone\n  PASS: short\n  PASS: token\n  PASS: tiny\n\n==================================================\nResults: 20/20 passed, 0 failed\nALL TESTS PASSED!\n",
+      "stderr": "",
+      "elapsed_s": 0.07
+    }
+  ]
+}

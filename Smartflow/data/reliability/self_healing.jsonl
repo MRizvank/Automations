@@ -1,0 +1,14 @@
+{"timestamp": "2026-02-27T18:31:18.030389", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-27T18:33:03.177374", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-27T18:33:39.765047", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-27T18:35:23.409173", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-27T18:39:30.120885", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-27T18:40:23.106615", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-28T12:11:18.844715", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-28T12:13:18.538214", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-28T12:14:06.106602", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-02-28T12:14:35.952969", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-03-10T15:45:10.912521", "component": "bot", "operation": "ai_chat", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-03-10T15:45:12.933607", "component": "bot", "operation": "ai_chat", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-03-10T15:50:40.325788", "component": "bot", "operation": "ai_chat", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-03-10T15:50:42.359021", "component": "bot", "operation": "ai_chat", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}

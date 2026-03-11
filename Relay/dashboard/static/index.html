@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relay AI | Operator Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Persistent System Alert Banner (Shadcn Style) -->
+    <div id="system-alert-banner" class="system-banner">
+        <div class="banner-content">
+            <div class="banner-pulse"></div>
+            <div class="banner-text">
+                <h4>RELIABILITY ALERT</h4>
+                <p>System metrics are outside optimal range.</p>
+            </div>
+        </div>
+        <button class="banner-action">FIX NOW</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <h1>RELAY AI <span
+                        style="font-size: 0.6rem; vertical-align: middle; opacity: 0.5; margin-left: 5px;">v3.2.7</span>
+                </h1>
+                <nav style="margin-top: 5px; display: flex; gap: 15px;">
+                    <a href="docs.html"
+                        style="color: var(--primary); font-size: 0.75rem; text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--primary);">User
+                        Guide</a>
+                    <a href="https://github.com/Finsera/Relay" target="_blank"
+                        style="color: var(--text-dim); font-size: 0.75rem; text-decoration: none;">GitHub</a>
+                </nav>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div id="rag-status" class="status-badge"
+                    style="background: rgba(129, 140, 248, 0.1); color: var(--primary); border-color: rgba(129, 140, 248, 0.3);">
+                    <span style="font-size: 0.7rem;">RAG: ACTIVE</span>
+                </div>
+                <div class="status-badge">
+                    <div class="pulse"></div>
+                    <span>SYSTEM ACTIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Agent Status Grid -->
+        <div class="agent-grid" id="agent-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Orchestrator</h3>
+                    <span class="role-tag">Lead</span>
+                </div>
+                <div class="card-content" id="status-Orchestrator">Initialising...</div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>Researcher</h3>
+                    <span class="role-tag">Docs</span>
+                </div>
+                <div class="card-content" id="status-Researcher">Initialising...</div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>Developer</h3>
+                    <span class="role-tag">Code</span>
+                </div>
+                <div class="card-content" id="status-Developer">Initialising...</div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>Critic</h3>
+                    <span class="role-tag">Audit</span>
+                </div>
+                <div class="card-content" id="status-Critic">Initialising...</div>
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <!-- Terminal Section -->
+            <section class="log-section">
+                <div class="log-container">
+                    <div class="log-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <span style="font-size: 0.75rem; color: #565f89; margin-left: 1rem;">LIVE_SYSTEM_STREAM</span>
+                        <div id="btn-back-live" class="back-to-live" onclick="exitInspection()">↩ RETURN TO LIVE</div>
+                    </div>
+                    <div class="log-content" id="log-content">
+                        <div class="log-entry">
+                            <span class="log-time">[--:--:--]</span>
+                            <span class="log-sender">System:</span>
+                            Awaiting connection...
+                        </div>
+                    </div>
+
+                    <!-- Interactive Command Input -->
+                    <div class="terminal-input-area">
+                        <span class="terminal-prompt">$</span>
+                        <input type="text" id="cmd-input" placeholder="Type a command or message for AI..."
+                            autocomplete="off">
+                        <button id="send-btn" onclick="sendCommand()">SEND</button>
+                    </div>
+                </div>
+
+                <!-- Analysis Reports Section -->
+                <div class="card" style="margin-top: 1rem;">
+                    <div class="card-header">
+                        <h3>Live Analysis Report</h3>
+                        <span class="role-tag">Session Insight</span>
+                    </div>
+                    <div class="card-content" id="analysis-report"
+                        style="font-size: 0.85rem; color: #c0caf5; white-space: pre-wrap; max-height: 200px; overflow-y: auto;">
+                        No active session reports. Run a /mas command to see live analysis.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar Controls -->
+            <aside class="panel">
+                <h2>Control Panel</h2>
+
+                <!-- Model Selector -->
+                <div class="metric" style="margin-bottom: 1.5rem;">
+                    <div class="metric-header">
+                        <span>Active Model</span>
+                        <span id="ctx-limit" style="font-size: 0.7rem; color: #7aa2f7;">ctx: --</span>
+                    </div>
+                    <select id="model-select"
+                        style="width: 100%; padding: 0.5rem; background: rgba(30,30,46,0.9); color: #c0caf5; border: 1px solid rgba(122,162,247,0.3); border-radius: 6px; font-family: 'JetBrains Mono'; font-size: 0.8rem; cursor: pointer; margin-top: 0.25rem;">
+                        <option value="">Loading models...</option>
+                    </select>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-header">
+                        <span>CPU Usage</span>
+                        <span id="cpu-val">0%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" id="cpu-fill"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-header">
+                        <span>Memory Load</span>
+                        <span id="ram-val">0%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" id="ram-fill" style="background: var(--secondary)"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-header">
+                        <span>Global System Count</span>
+                        <span id="sessions-val">0</span>
+                    </div>
+                </div>
+
+                <div class="metric"
+                    style="background: rgba(129, 140, 248, 0.05); padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(129, 140, 248, 0.1);">
+                    <div class="metric-header">
+                        <span style="color: var(--primary); font-weight: bold;">ACTIVE SESSION ID</span>
+                    </div>
+                    <div id="active-session-id"
+                        style="font-family: 'JetBrains Mono'; font-size: 0.7rem; color: var(--text-main); margin-top: 0.25rem;">
+                        None</div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-warning" onclick="controlSystem('resume')">▶ RESUME SYSTEM</button>
+                    <button class="btn btn-primary" onclick="controlSystem('stop')">⏸ PAUSE AGENTS</button>
+                    <button class="btn btn-danger" onclick="controlSystem('terminate')">🛑 TERMINATE</button>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--glass-border);">
+                    <h4
+                        style="font-size: 0.75rem; color: var(--primary); margin-bottom: 0.75rem; letter-spacing: 0.1em;">
+                        MISSION HISTORY (LAST 10)</h4>
+                    <div id="session-history" style="display: flex; flex-direction: column; gap: 4px;">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--glass-border);">
+                    <p style="font-size: 0.75rem; color: var(--text-dim);">ADMIN: Finsera (Authorized)</p>
+                    <p style="font-size: 0.75rem; color: var(--text-dim);" id="last-update">Update: Never</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"
+        style="position: fixed; top: 1.5rem; right: 1.5rem; z-index: 10001; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none;">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

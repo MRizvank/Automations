@@ -1,0 +1,24 @@
+{
+  "2026-02-27": [
+    {
+      "timestamp": "2026-02-27T15:41:41.482475",
+      "role": "user",
+      "content": "test message"
+    },
+    {
+      "timestamp": "2026-02-27T15:41:41.489360",
+      "role": "assistant",
+      "content": "test response"
+    },
+    {
+      "timestamp": "2026-02-27T16:06:12.149596",
+      "role": "user",
+      "content": "test message"
+    },
+    {
+      "timestamp": "2026-02-27T16:06:12.156922",
+      "role": "assistant",
+      "content": "test response"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guide | Relay AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        .docs-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .doc-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        code {
+            background: rgba(129, 140, 248, 0.1);
+            color: var(--primary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono';
+            font-size: 0.9em;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .feature-item h4 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .back-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="docs-container">
+        <a href="index.html" class="back-link">← BACK TO DASHBOARD</a>
+
+        <header
+            style="background: transparent; border: none; padding: 0; box-shadow: none; backdrop-filter: none; display: block; margin-bottom: 4rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">OPERATOR GUIDE</h1>
+            <p style="color: var(--text-dim); font-size: 1.1rem;">Official documentation for the Relay AI Management
+                Panel (v3.2.7)</p>
+        </header>
+
+        <section class="doc-section">
+            <h2>🌍 Web Intelligence & RAG</h2>
+            <p>The dashboard reflects the v3.2.7 **Hardened Intelligence** layer. Every web search performed by agents
+                or via the <code>/web</code> command is automatically indexed into the local RAG (Retrieval-Augmented
+                Generation) memory in the background.</p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>Three-Tier Search</h4>
+                    <p>Native snippets → Selenium Browser → Static HTML fallback for 100% search reliability.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Background Indexing</h4>
+                    <p>Web findings are ingested via background threads keeping the UI responsive.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>🤖 Multi-Agent Control</h2>
+            <p>Monitor the **Orchestrator, Researcher, Developer, and Critic** in real-time. Use the terminal input to
+                issue commands globally.</p>
+            <ul>
+                <li><strong>Live Stream:</strong> View real-time thoughts and tool execution.</li>
+                <li><strong>History Inspection:</strong> Click any archive session to stop live logs and perform a
+                    deep-dive audit of past missions.</li>
+                <li><strong>Global Commands:</strong> Use <code>/mas &lt;goal&gt;</code> to start collaborative projects
+                    or <code>/mas_stop</code> to terminate them instantly.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section">
+            <h2>⚙️ System Health & Models</h2>
+            <p>The right panel displays the **Reliability Governor** metrics. The system maintains an optimal state by
+                tracking CPU and RAM load.</p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>Adaptive Tiers</h4>
+                    <p>Health scores drive agent behavior (Optimal, Moderate, Degraded, Critical).</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Model Switching</h4>
+                    <p>Hot-swap active models (Qwen, Llama, Phi) instantly via the selection dropdown.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>🧹 Resource Cleanup</h2>
+            <p>If you notice high memory pressure (above 75%), use the <strong><code>/sys_clean</code></strong> command.
+                It will forcefully terminate orphaned browser processes and active agent missions to recover system
+                stability.</p>
+        </section>
+
+        <footer style="margin-top: 5rem; color: var(--text-dim); font-size: 0.8rem; text-align: center;">
+            <p>Relay Intelligence Architecture © 2026</p>
+        </footer>
+    </div>
+</body>
+
+</html>

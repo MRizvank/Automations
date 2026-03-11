@@ -1,0 +1,6 @@
+python main.py --mode bot   run bot
+
+
+taskkill /IM python.exe /F Kill bot 
+
+Get-ChildItem -Path . -Recurse -Include '__pycache__', '*.pyc' | Remove-Item -Recurse -Force remove __pycache__

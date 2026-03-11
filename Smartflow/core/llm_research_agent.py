@@ -1,6 +1,6 @@
 from core.model_registry import get_available_models
 from core.model_evaluator import evaluate_model
-from services.telegram import send_telegram_message
+from services.telegram_service import send_telegram_message
 import psutil
 
 

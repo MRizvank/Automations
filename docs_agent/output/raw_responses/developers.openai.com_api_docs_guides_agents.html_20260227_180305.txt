@@ -1,0 +1,75 @@
+{
+  "title": "Building and Deploying Agents Using AgentKit",
+  "doc_type": "framework_guide",
+  "summary": "This guide explains how to build, deploy, and optimize agents using the OpenAI platform and AgentKit toolkit.",
+  "technology": "OpenAI AgentKit",
+  "category": "Agent Building & Deployment",
+
+  "key_concepts": [
+    {
+      "name": "AgentKit",
+      "description": "A modular toolkit for building, deploying, and optimizing agents.",
+      "usage": "Used to create, deploy, and optimize agent workflows."
+    },
+    {
+      "name": "Agent Builder",
+      "description": "A visual canvas for creating agent workflows that brings models, tools, knowledge, and logic together.",
+      "usage": "Designs workflows by connecting various OpenAI platform elements."
+    },
+    {
+      "name": "ChatKit",
+      "description": "A customizable UI component used to embed agent workflows in product UIs.",
+      "usage": "Deploys agents into the frontend of a product for user interaction."
+    }
+  ],
+
+  "code_examples": [
+    {
+      "title": "How to use Agent Builder",
+      "language": "javascript/python",
+      "code": "",
+      "explanation": "Agent Builder is used to create agent workflows by connecting models, tools, knowledge, and logic. No real code examples are provided in the text."
+    },
+    {
+      "title": "Embedding an Agent Workflow with ChatKit",
+      "language": "javascript/python",
+      "code": "",
+      "explanation": "Use ChatKit to embed your agent workflow into a product UI by pasting a workflow ID. No real code examples are provided in the text."
+    }
+  ],
+
+  "api_endpoints": [],
+  "cli_commands": [],
+  "configuration": [
+    {
+      "key": "workflow_id",
+      "type": "string",
+      "default": "",
+      "description": "ID used to embed an agent workflow into a product UI with ChatKit."
+    }
+  ],
+
+  "classes_and_methods": [
+    {
+      "name": "AgentBuilder",
+      "type": "class",
+      "description": "A visual canvas for creating agent workflows that brings models, tools, knowledge, and logic together.",
+      "parameters": "",
+      "returns": ""
+    },
+    {
+      "name": "ChatKit",
+      "type": "class",
+      "description": "A customizable UI component used to embed agent workflows in product UIs.",
+      "parameters": "",
+      "returns": ""
+    }
+  ],
+
+  "dependencies": ["OpenAI AgentKit", "Agent Builder", "ChatKit"],
+  "related_topics": ["voice agents docs"],
+  "best_practices": [
+    "Use the OpenAI platform to evaluate agent performance and automate improvements."
+  ],
+  "version_info": null
+}

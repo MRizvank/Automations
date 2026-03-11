@@ -1,0 +1,56 @@
+[
+  {
+    "timestamp": "2026-02-27T15:41:31.070302",
+    "agent": "test_agent",
+    "error_type": "test_error",
+    "context": "test context",
+    "resolution": "test resolution",
+    "frequency": 2,
+    "last_seen": "2026-02-27T16:06:03.656774"
+  },
+  {
+    "timestamp": "2026-02-27T17:33:55.562279",
+    "agent": "smartflow_bot",
+    "error_type": "primary_model_fail",
+    "context": "HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)",
+    "resolution": null,
+    "frequency": 6,
+    "last_seen": "2026-02-28T12:44:16.794896"
+  },
+  {
+    "timestamp": "2026-02-27T17:35:55.644689",
+    "agent": "smartflow_bot",
+    "error_type": "fallback_model_fail",
+    "context": "HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=120)",
+    "resolution": null,
+    "frequency": 3,
+    "last_seen": "2026-02-27T17:55:13.291933"
+  },
+  {
+    "timestamp": "2026-02-27T18:31:18.032919",
+    "agent": "test",
+    "error_type": "RuntimeError",
+    "context": "transient",
+    "resolution": null,
+    "frequency": 10,
+    "last_seen": "2026-02-28T12:14:35.955739"
+  },
+  {
+    "timestamp": "2026-02-27T18:31:22.770068",
+    "agent": "test_agent",
+    "error_type": "TestError",
+    "context": "test context",
+    "resolution": "restart",
+    "frequency": 10,
+    "last_seen": "2026-02-28T12:14:39.608975"
+  },
+  {
+    "timestamp": "2026-03-10T15:45:10.913288",
+    "agent": "bot",
+    "error_type": "TypeError",
+    "context": "string indices must be integers, not 'str'",
+    "resolution": null,
+    "frequency": 4,
+    "last_seen": "2026-03-10T15:50:42.367889"
+  }
+]

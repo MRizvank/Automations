@@ -1,0 +1,2234 @@
+[
+  {
+    "timestamp": "2026-02-27T15:31:31.145136",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 5.9,
+    "memory_percent": 68.6,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:33:33.201116",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 10.1,
+    "memory_percent": 48.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:35:35.021440",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 15.8,
+    "memory_percent": 52.0,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:37:36.802913",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 8.2,
+    "memory_percent": 57.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:41:12.663881",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 10.2,
+    "memory_percent": 59.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:43:14.544671",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 8.9,
+    "memory_percent": 52.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:45:16.488121",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 15.6,
+    "memory_percent": 55.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:47:18.329199",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.2,
+    "memory_percent": 61.6,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:49:20.097230",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 4.9,
+    "memory_percent": 61.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:51:22.032970",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.9,
+    "memory_percent": 58.6,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:53:23.803737",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 1.2,
+    "memory_percent": 61.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:55:25.628052",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 14.8,
+    "memory_percent": 60.0,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T15:57:27.423459",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 15.5,
+    "memory_percent": 71.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T15:59:29.195598",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.6,
+    "memory_percent": 69.6,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T16:01:31.023355",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 14.1,
+    "memory_percent": 65.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:03:32.794622",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 7.8,
+    "memory_percent": 88.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:05:34.641931",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.8,
+    "memory_percent": 57.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:08:51.970697",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 9.1,
+    "memory_percent": 88.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:10:53.914868",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 4.6,
+    "memory_percent": 92.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:12:57.262572",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 12.4,
+    "memory_percent": 58.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:15:00.516756",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 42.5,
+    "memory_percent": 91.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:17:03.989737",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 32.8,
+    "memory_percent": 59.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:19:07.314203",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 4.9,
+    "memory_percent": 92.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:21:10.903276",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 42.3,
+    "memory_percent": 88.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:23:14.455388",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 5.9,
+    "memory_percent": 93.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:25:17.796579",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 6.6,
+    "memory_percent": 90.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:27:19.629857",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 10.3,
+    "memory_percent": 52.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:35:03.186990",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 28.4,
+    "memory_percent": 67.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:37:05.041562",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 9.6,
+    "memory_percent": 93.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:39:06.885395",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.7,
+    "memory_percent": 58.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:44:19.496091",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 8.9,
+    "memory_percent": 66.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:46:21.341034",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 8.6,
+    "memory_percent": 69.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:48:23.113740",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 24.6,
+    "memory_percent": 75.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:50:24.941828",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 6.5,
+    "memory_percent": 77.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:52:26.726275",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 15.5,
+    "memory_percent": 79.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T16:54:28.657971",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 10.2,
+    "memory_percent": 80.7,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-27T16:56:30.467635",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 57.7,
+    "memory_percent": 92.5,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-27T16:58:33.963013",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 44.3,
+    "memory_percent": 86.2,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-27T17:00:37.474415",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 50.8,
+    "memory_percent": 88.8,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-27T17:02:39.328444",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 41.1,
+    "memory_percent": 85.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T17:13:53.989246",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 61.5,
+    "memory_percent": 95.9,
+    "ollama": "running",
+    "python_procs": 6
+  },
+  {
+    "timestamp": "2026-02-27T17:15:56.014562",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 60.5,
+    "memory_percent": 91.2,
+    "ollama": "running",
+    "python_procs": 6
+  },
+  {
+    "timestamp": "2026-02-27T17:17:57.917011",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 56.4,
+    "memory_percent": 94.8,
+    "ollama": "running",
+    "python_procs": 7
+  },
+  {
+    "timestamp": "2026-02-27T17:19:59.781754",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 21.7,
+    "memory_percent": 93.7,
+    "ollama": "running",
+    "python_procs": 8
+  },
+  {
+    "timestamp": "2026-02-27T17:22:01.552606",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 52.2,
+    "memory_percent": 94.0,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:24:03.686429",
+    "score": 55,
+    "tier": "degraded",
+    "cpu": 79.4,
+    "memory_percent": 97.2,
+    "ollama": "running",
+    "python_procs": 10
+  },
+  {
+    "timestamp": "2026-02-27T17:26:07.142596",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 30.5,
+    "memory_percent": 95.7,
+    "ollama": "running",
+    "python_procs": 10
+  },
+  {
+    "timestamp": "2026-02-27T17:28:10.139404",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 58.1,
+    "memory_percent": 87.4,
+    "ollama": "running",
+    "python_procs": 10
+  },
+  {
+    "timestamp": "2026-02-27T17:30:13.942657",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 40.4,
+    "memory_percent": 97.2,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:32:17.811323",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 22.6,
+    "memory_percent": 95.2,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:34:19.694663",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 44.1,
+    "memory_percent": 92.3,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:36:21.549647",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 66.9,
+    "memory_percent": 94.6,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:38:23.384437",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 52.2,
+    "memory_percent": 96.3,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:40:25.299805",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 46.2,
+    "memory_percent": 93.2,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:42:27.230479",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 52.9,
+    "memory_percent": 94.6,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:44:29.165494",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 24.7,
+    "memory_percent": 92.8,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:46:30.966438",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 62.2,
+    "memory_percent": 95.4,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:48:33.017159",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 47.3,
+    "memory_percent": 94.8,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:50:34.892939",
+    "score": 55,
+    "tier": "degraded",
+    "cpu": 85.5,
+    "memory_percent": 95.5,
+    "ollama": "running",
+    "python_procs": 12
+  },
+  {
+    "timestamp": "2026-02-27T17:55:18.350026",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 45.2,
+    "memory_percent": 91.9,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:57:20.335704",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 57.5,
+    "memory_percent": 93.7,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T17:59:22.345858",
+    "score": 65,
+    "tier": "moderate",
+    "cpu": 59.1,
+    "memory_percent": 95.4,
+    "ollama": "running",
+    "python_procs": 11
+  },
+  {
+    "timestamp": "2026-02-27T18:29:34.400886",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.6,
+    "memory_percent": 47.9,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T18:31:20.986691",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 19.7,
+    "memory_percent": 86.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:31:36.172140",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 38.7,
+    "memory_percent": 88.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:33:06.749772",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 12.5,
+    "memory_percent": 45.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:33:37.941388",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 60.5,
+    "memory_percent": 79.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:33:44.144539",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 47.0,
+    "memory_percent": 80.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:35:28.537904",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 47.7,
+    "memory_percent": 81.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:35:39.809413",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 35.4,
+    "memory_percent": 46.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:37:41.607840",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 16.6,
+    "memory_percent": 43.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T18:39:32.066364",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 16.9,
+    "memory_percent": 43.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-27T18:39:43.418205",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 5.3,
+    "memory_percent": 46.3,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-27T18:40:24.985153",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.3,
+    "memory_percent": 47.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:42:06.079602",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 27.5,
+    "memory_percent": 83.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:44:08.618093",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 5.3,
+    "memory_percent": 89.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:46:10.499475",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 13.2,
+    "memory_percent": 57.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:48:12.346563",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 3.1,
+    "memory_percent": 92.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:50:15.689529",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.8,
+    "memory_percent": 52.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:52:19.027682",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 20.2,
+    "memory_percent": 54.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:54:20.875663",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.1,
+    "memory_percent": 54.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:56:22.822485",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 11.5,
+    "memory_percent": 90.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T11:58:26.151616",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 63.2,
+    "memory_percent": 85.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:00:29.958732",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 43.2,
+    "memory_percent": 87.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:02:32.954744",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 44.1,
+    "memory_percent": 88.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:04:35.716583",
+    "score": 55,
+    "tier": "degraded",
+    "cpu": 70.1,
+    "memory_percent": 93.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:06:39.675692",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 11.9,
+    "memory_percent": 59.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:08:43.895308",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 19.4,
+    "memory_percent": 68.2,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-28T12:10:45.735456",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 5.8,
+    "memory_percent": 67.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:11:23.342447",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.8,
+    "memory_percent": 68.3,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-28T12:12:47.545210",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 34.5,
+    "memory_percent": 100.0,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-28T12:13:24.387262",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 17.1,
+    "memory_percent": 86.2,
+    "ollama": "running",
+    "python_procs": 4
+  },
+  {
+    "timestamp": "2026-02-28T12:14:08.480908",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 5.1,
+    "memory_percent": 84.9,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-28T12:14:37.863862",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.2,
+    "memory_percent": 51.3,
+    "ollama": "running",
+    "python_procs": 3
+  },
+  {
+    "timestamp": "2026-02-28T12:14:52.110776",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 8.7,
+    "memory_percent": 50.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:16:55.400164",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 5.8,
+    "memory_percent": 54.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:18:57.309330",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.8,
+    "memory_percent": 58.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:20:59.253869",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 15.2,
+    "memory_percent": 56.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:23:01.070227",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.7,
+    "memory_percent": 58.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:25:02.894555",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 24.0,
+    "memory_percent": 61.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:27:04.696446",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 24.5,
+    "memory_percent": 63.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:29:06.504281",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 15.3,
+    "memory_percent": 64.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:31:08.322562",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 8.9,
+    "memory_percent": 64.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:33:10.140187",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 30.7,
+    "memory_percent": 76.0,
+    "ollama": "running",
+    "python_procs": 4
+  },
+  {
+    "timestamp": "2026-02-28T12:48:35.632452",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 16.5,
+    "memory_percent": 55.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:50:21.343177",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 20.4,
+    "memory_percent": 56.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:52:23.208095",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.5,
+    "memory_percent": 59.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:54:25.031636",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 6.5,
+    "memory_percent": 63.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:56:27.272343",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 6.3,
+    "memory_percent": 65.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T12:58:29.051419",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 9.4,
+    "memory_percent": 92.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T13:00:30.925877",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 10.0,
+    "memory_percent": 51.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T13:02:32.709361",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 16.9,
+    "memory_percent": 59.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T13:04:34.511307",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.3,
+    "memory_percent": 58.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:40:57.935822",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 16.2,
+    "memory_percent": 67.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:42:59.819845",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 7.6,
+    "memory_percent": 71.6,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:45:01.612994",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 16.3,
+    "memory_percent": 70.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:47:03.584498",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 3.5,
+    "memory_percent": 70.2,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:49:05.358417",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 17.7,
+    "memory_percent": 70.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:51:07.165468",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.5,
+    "memory_percent": 69.3,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:53:09.028492",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 47.4,
+    "memory_percent": 87.1,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:55:10.866373",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.9,
+    "memory_percent": 51.1,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:57:12.677368",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 4.4,
+    "memory_percent": 86.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T13:59:14.487189",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 26.5,
+    "memory_percent": 55.2,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:01:16.284156",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 11.7,
+    "memory_percent": 62.9,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:03:18.038678",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 7.3,
+    "memory_percent": 64.2,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:05:19.855347",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 5.8,
+    "memory_percent": 61.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:07:21.645468",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.7,
+    "memory_percent": 58.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:09:23.430787",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.1,
+    "memory_percent": 59.3,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:11:25.178640",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.7,
+    "memory_percent": 64.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:15:44.663686",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 14.7,
+    "memory_percent": 66.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-02-28T14:18:28.117870",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 18.8,
+    "memory_percent": 54.1,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:20:29.900568",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 63.2,
+    "memory_percent": 83.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:22:32.186742",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 41.5,
+    "memory_percent": 82.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:24:34.038917",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 47.6,
+    "memory_percent": 85.9,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:26:35.982279",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 49.4,
+    "memory_percent": 86.0,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:28:37.871038",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 68.9,
+    "memory_percent": 83.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:30:39.819047",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 23.5,
+    "memory_percent": 50.3,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:32:41.600147",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.2,
+    "memory_percent": 50.2,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:38:32.155920",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 12.8,
+    "memory_percent": 45.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:40:33.939308",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 50.9,
+    "memory_percent": 80.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:42:35.804253",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 44.9,
+    "memory_percent": 80.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:44:37.647011",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 52.7,
+    "memory_percent": 80.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:46:39.440491",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.9,
+    "memory_percent": 44.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:48:41.226533",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 5.1,
+    "memory_percent": 55.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:50:43.035579",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 15.6,
+    "memory_percent": 57.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:52:45.296523",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 13.1,
+    "memory_percent": 58.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:54:47.072463",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.1,
+    "memory_percent": 59.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-02-28T14:56:48.851819",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 19.4,
+    "memory_percent": 44.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:01:35.631217",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 11.1,
+    "memory_percent": 60.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:03:37.508792",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.4,
+    "memory_percent": 58.9,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:05:39.319823",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 3.9,
+    "memory_percent": 62.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:07:41.129143",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.6,
+    "memory_percent": 65.2,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:09:43.192403",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 8.7,
+    "memory_percent": 62.3,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:11:45.052595",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 7.1,
+    "memory_percent": 64.2,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:23:00.587964",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 13.0,
+    "memory_percent": 60.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:25:02.413195",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 4.3,
+    "memory_percent": 89.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:27:04.243980",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 11.6,
+    "memory_percent": 54.6,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:29:06.336890",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 6.4,
+    "memory_percent": 84.5,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:31:08.173852",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 4.7,
+    "memory_percent": 87.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:33:09.962210",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.7,
+    "memory_percent": 56.3,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:35:11.752370",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.9,
+    "memory_percent": 54.6,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:37:13.553693",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 13.4,
+    "memory_percent": 55.1,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:39:15.366036",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.1,
+    "memory_percent": 53.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:41:17.200652",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 3.9,
+    "memory_percent": 53.4,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:43:18.986279",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 5.8,
+    "memory_percent": 55.0,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:45:20.876126",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 5.4,
+    "memory_percent": 53.8,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T16:47:22.784114",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.3,
+    "memory_percent": 55.7,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T17:21:06.323420",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.6,
+    "memory_percent": 61.0,
+    "ollama": "running",
+    "python_procs": 1
+  },
+  {
+    "timestamp": "2026-03-10T17:22:47.277306",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 10.8,
+    "memory_percent": 62.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:23:08.165558",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 11.8,
+    "memory_percent": 63.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:24:49.077823",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 5.7,
+    "memory_percent": 64.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:25:10.048363",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.5,
+    "memory_percent": 63.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:26:50.983107",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 12.9,
+    "memory_percent": 64.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:27:11.832627",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 10.9,
+    "memory_percent": 64.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:28:52.812044",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 6.2,
+    "memory_percent": 64.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:29:13.639695",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 11.4,
+    "memory_percent": 64.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:30:54.684348",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 7.4,
+    "memory_percent": 63.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:31:15.376108",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 5.1,
+    "memory_percent": 63.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:32:56.511396",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 22.9,
+    "memory_percent": 68.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:33:17.177322",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 7.2,
+    "memory_percent": 67.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:34:58.435683",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 6.9,
+    "memory_percent": 66.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:35:18.946865",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 7.8,
+    "memory_percent": 66.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:37:00.243519",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 12.2,
+    "memory_percent": 65.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:37:20.751431",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 4.9,
+    "memory_percent": 65.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:39:02.148827",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 6.4,
+    "memory_percent": 62.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:39:22.566514",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.2,
+    "memory_percent": 62.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:41:04.009394",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 9.5,
+    "memory_percent": 62.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:41:24.318357",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 12.2,
+    "memory_percent": 63.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:43:05.847195",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 5.3,
+    "memory_percent": 60.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:43:26.117208",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 14.9,
+    "memory_percent": 60.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:45:07.644300",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 10.1,
+    "memory_percent": 59.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:45:27.864211",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.5,
+    "memory_percent": 59.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:47:09.518877",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 15.9,
+    "memory_percent": 59.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:47:29.604697",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 11.9,
+    "memory_percent": 59.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:49:11.289954",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 10.6,
+    "memory_percent": 61.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:49:31.382333",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.5,
+    "memory_percent": 60.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:51:13.273984",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 11.6,
+    "memory_percent": 61.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:51:33.164411",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 8.2,
+    "memory_percent": 60.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:53:15.083384",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.5,
+    "memory_percent": 59.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:53:34.944224",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 8.6,
+    "memory_percent": 57.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:55:16.879731",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 27.2,
+    "memory_percent": 58.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:55:36.744809",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.6,
+    "memory_percent": 57.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:57:18.716634",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 5.8,
+    "memory_percent": 57.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:57:38.533420",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 17.1,
+    "memory_percent": 54.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:59:20.553026",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 10.7,
+    "memory_percent": 57.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T17:59:40.323874",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.5,
+    "memory_percent": 56.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:01:22.339583",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.8,
+    "memory_percent": 56.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:01:42.116119",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.9,
+    "memory_percent": 57.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:03:24.071762",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 3.6,
+    "memory_percent": 57.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:03:43.899452",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.8,
+    "memory_percent": 56.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:05:25.887748",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.3,
+    "memory_percent": 56.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:05:45.671835",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.9,
+    "memory_percent": 56.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:07:27.769811",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.7,
+    "memory_percent": 54.8,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:07:47.404714",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.3,
+    "memory_percent": 55.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:09:29.637916",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 11.7,
+    "memory_percent": 56.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:09:58.549115",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.4,
+    "memory_percent": 56.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:11:30.676279",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.8,
+    "memory_percent": 58.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:11:59.579865",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.1,
+    "memory_percent": 58.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:13:32.599003",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 9.3,
+    "memory_percent": 57.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:14:01.439594",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.2,
+    "memory_percent": 57.2,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:15:34.583277",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.4,
+    "memory_percent": 57.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:16:03.287545",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.4,
+    "memory_percent": 56.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:17:36.381080",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.2,
+    "memory_percent": 56.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:18:05.255628",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.1,
+    "memory_percent": 57.3,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:19:38.239004",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.6,
+    "memory_percent": 56.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:20:07.095749",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 4.9,
+    "memory_percent": 57.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:21:40.776037",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 30.7,
+    "memory_percent": 58.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:22:08.946206",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 8.1,
+    "memory_percent": 58.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:23:42.681821",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 20.9,
+    "memory_percent": 59.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:24:10.916460",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 6.4,
+    "memory_percent": 58.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:25:44.559335",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 5.4,
+    "memory_percent": 58.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:26:12.829882",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 20.3,
+    "memory_percent": 62.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:27:46.435365",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 14.0,
+    "memory_percent": 63.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:28:14.907340",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 15.7,
+    "memory_percent": 63.1,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:29:47.477220",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 8.7,
+    "memory_percent": 63.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-10T18:30:15.956878",
+    "score": 95,
+    "tier": "optimal",
+    "cpu": 8.8,
+    "memory_percent": 62.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:19:06.375905",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 11.0,
+    "memory_percent": 75.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:21:08.227652",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 8.0,
+    "memory_percent": 80.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:23:10.072590",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 11.2,
+    "memory_percent": 81.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:25:12.181715",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 13.0,
+    "memory_percent": 47.5,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:27:14.015413",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 7.4,
+    "memory_percent": 53.4,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:29:15.887224",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 8.9,
+    "memory_percent": 94.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:31:21.692412",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 2.5,
+    "memory_percent": 54.6,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:33:24.569042",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 5.5,
+    "memory_percent": 98.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:35:27.466138",
+    "score": 80,
+    "tier": "optimal",
+    "cpu": 51.9,
+    "memory_percent": 80.9,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:37:30.608066",
+    "score": 85,
+    "tier": "optimal",
+    "cpu": 12.5,
+    "memory_percent": 88.0,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:39:32.739336",
+    "score": 100,
+    "tier": "optimal",
+    "cpu": 10.8,
+    "memory_percent": 51.7,
+    "ollama": "running",
+    "python_procs": 2
+  },
+  {
+    "timestamp": "2026-03-11T14:41:34.683024",
+    "score": 70,
+    "tier": "moderate",
+    "cpu": 70.1,
+    "memory_percent": 88.1,
+    "ollama": "running",
+    "python_procs": 2
+  }
+]

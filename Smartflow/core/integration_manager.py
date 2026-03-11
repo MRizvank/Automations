@@ -1,6 +1,6 @@
 import requests
 import feedparser
-from core.utils import log
+from core.logger import log
 
 RSS_FEEDS = [
     "https://hnrss.org/newest?q=AI",

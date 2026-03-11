@@ -1,0 +1,24 @@
+{
+  "title": "chroma update Command Documentation",
+  "doc_type": "tool_docs",
+  "summary": "Documents the usage and functionality of the `update` command in the chroma CLI.",
+  "technology": "ChromaDB",
+  "category": "CLI",
+
+  "code_examples": [
+    {
+      "title": "Running the update command",
+      "language": "bash",
+      "code": "chroma update",
+      "explanation": "Checks for updates and informs you if an upgrade is available."
+    }
+  ],
+
+  "cli_commands": [
+    {
+      "command": "update",
+      "description": "Checks for new versions of the chromadb package and CLI.",
+      "options": []
+    }
+  ]
+}

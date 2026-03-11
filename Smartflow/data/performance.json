@@ -1,0 +1,70 @@
+[
+    {
+        "date": "2026-02-26 17:35:09.244100",
+        "completed_at": "2026-02-26 17:37:35.437373",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-02-27",
+        "test": true
+    },
+    {
+        "date": "2026-02-27",
+        "test": true
+    },
+    {
+        "date": "2026-02-28 12:35:02.100716",
+        "completed_at": "2026-02-28 12:37:33.508276",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-02 12:35:16.479204",
+        "status": "Failed",
+        "error": "Download timeout"
+    },
+    {
+        "date": "2026-03-03 16:07:16.962616",
+        "completed_at": "2026-03-03 16:08:27.841656",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-03 16:08:28.914886",
+        "completed_at": "2026-03-03 16:08:50.727702",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-03 22:13:29.408503",
+        "status": "Failed",
+        "error": "Message: timeout: Timed out receiving message from renderer: 300.000\n  (Session info: chrome=145.0.7632.117)\nStacktrace:\nSymbols not available. Dumping unresolved backtrace:\n\t0x7ff67fd14455\n\t0x7ff67fd144b0\n\t0x7ff67faad49d\n\t0x7ff67fa9a119\n\t0x7ff67fa99e01\n\t0x7ff67fa97a4b\n\t0x7ff67fa9836f\n\t0x7ff67faa783a\n\t0x7ff67fabe757\n\t0x7ff67fac5e8a\n\t0x7ff67fa98b31\n\t0x7ff67fabe48b\n\t0x7ff67fb55aa1\n\t0x7ff67faf8e38\n\t0x7ff67faf9d23\n\t0x7ff67ffe3b60\n\t0x7ff67ffde3e8\n\t0x7ff67fffe75a\n\t0x7ff67fd30805\n\t0x7ff67fd397ac\n\t0x7ff67fd1d7b4\n\t0x7ff67fd1d966\n\t0x7ff67fd03477\n\t0x7ff9e5d2e8d7\n\t0x7ff9e6fec40c\n"
+    },
+    {
+        "date": "2026-03-09 12:35:16.656431",
+        "status": "Failed",
+        "error": "Download timeout"
+    },
+    {
+        "date": "2026-03-09 15:35:19.657535",
+        "completed_at": "2026-03-09 15:35:45.243020",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-09 17:35:18.774385",
+        "completed_at": "2026-03-09 17:36:49.751369",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-10 12:35:02.911962",
+        "completed_at": "2026-03-10 12:36:08.695800",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-10 15:35:10.080765",
+        "completed_at": "2026-03-10 15:36:17.381603",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-11 12:35:23.652568",
+        "completed_at": "2026-03-11 12:36:36.072453",
+        "status": "Completed"
+    }
+]

@@ -1,0 +1,7 @@
+schedule
+python-dotenv
+requests
+selenium
+pandas
+openpyxl
+anthropic

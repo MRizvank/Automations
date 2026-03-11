@@ -1,0 +1,45 @@
+{
+  "title": "OpenAI Agents SDK Documentation",
+  "doc_type": "library_docs",
+  "summary": "Provides information on how to install and access the OpenAI Agents SDK libraries, including their respective GitHub repositories.",
+  "technology": "OpenAI Agents SDK",
+  "category": "Installation and Access",
+
+  "key_concepts": [
+    {
+      "name": "Agents SDK",
+      "description": "A library for building agentic applications where models can use additional context, tools, hand off to other agents, stream partial results, and keep a full trace of events.",
+      "usage": "Used in developing applications that require complex interactions between AI agents."
+    }
+  ],
+
+  "code_examples": [
+    {
+      "title": "Cloning the Agents SDK from GitHub",
+      "language": "bash",
+      "code": "git clone https://github.com/openai/agents-sdk-python.git\nor\ngit clone https://github.com/openai/agents-sdk-typescript.git",
+      "explanation": "Clones the OpenAI Agents SDK repository to your local machine."
+    }
+  ],
+
+  "api_endpoints": [],
+  
+  "cli_commands": [],
+  
+  "configuration": [],
+  
+  "classes_and_methods": [],
+  
+  "dependencies": [
+    "Git"
+  ],
+  
+  "related_topics": [
+    "Agents SDK JavaScript",
+    "Agents SDK Python"
+  ],
+  
+  "best_practices": [],
+  
+  "version_info": null
+}

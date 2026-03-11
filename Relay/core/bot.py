@@ -1,0 +1,142 @@
+import threading
+import time
+import json
+import os
+
+from config.settings import TELEGRAM_ALLOWED_USERS
+from services.telegram_service import send_telegram_message, get_updates, selector
+from core.logger import log
+from core.bot_bridge import feed_input, is_waiting
+from core.memory import save_message, load_chat_history
+from services.llm_service import ask_llm
+
+# NEW ROUTER
+from core.bot_router import route_command, get_main_menu
+from workflows.approval_workflow import handle_approval_workflow
+
+
+# ==========================================
+# AUTHORIZATION
+# ==========================================
+
+_authorized_cache = {}
+_auth_last_refresh = 0
+AUTH_TTL = 300  # 5 minutes
+
+def is_authorized(user_id):
+    global _auth_last_refresh, _authorized_cache
+    
+    now = time.time()
+    if now - _auth_last_refresh > AUTH_TTL:
+        if TELEGRAM_ALLOWED_USERS:
+            _authorized_cache = {u.strip(): True for u in str(TELEGRAM_ALLOWED_USERS).split(",")}
+        else:
+            log("⚠️ TELEGRAM_ALLOWED_USERS not set.")
+            _authorized_cache = {}
+        _auth_last_refresh = now
+        
+    return str(user_id) in _authorized_cache
+
+
+# ==========================================
+# MAIN BOT LOOP
+# ==========================================
+
+from core.reliability import safe_execute
+
+def process_single_update(update, offset_container):
+    """Process a single Telegram update in a safe wrapper."""
+    offset_container['offset'] = update.get("update_id") + 1
+    message = update.get("message")
+
+    if not message:
+        return
+
+    user = message.get("from", {})
+    user_id = user.get("id")
+    chat_id = message.get("chat", {}).get("id")
+    text = message.get("text", "").strip()
+
+    if not text:
+        return
+
+    log(f"Message from {user_id}: {text}")
+
+    # 1. Interactive job check
+    if is_waiting(chat_id):
+        feed_input(chat_id, text)
+        return
+
+    # 2. Authorization
+    if not is_authorized(user_id):
+        send_telegram_message(f"⚠️ Access Denied. ID: {user_id}", chat_id=chat_id)
+        return
+
+    # 3. Approval Workflow
+    if handle_approval_workflow(text, chat_id):
+        return
+
+    # 4. Command Routing
+    if route_command(text, chat_id):
+        return
+
+    # 5. AI Chat Section
+    def chat_logic():
+        save_message(chat_id, "user", text)
+        history = load_chat_history(chat_id, limit=15)
+        
+        # Inject System Awareness
+        sys_msg = {
+            "role": "system", 
+            "content": "You are the Relay v4.0 AI Interface. Be proactive, professional, and concise. You are running on Windows."
+        }
+        
+        response = ask_llm([sys_msg] + history)
+        save_message(chat_id, "assistant", response)
+        send_telegram_message(response, chat_id=chat_id)
+        return True
+
+    safe_execute(
+        chat_logic,
+        component="bot",
+        operation="ai_chat",
+        fallback_value="⚠️ AI temporarily unavailable.",
+        notify=True
+    )
+
+def start_bot():
+    log("🚀 Relay AI Bot Started...")
+
+    offset_container = {'offset': None}
+    last_token = selector.active_token
+
+    while True:
+        try:
+            # Check if failover happened
+            if selector.active_token != last_token:
+                log(f"🔄 Bot token changed. Resetting update offset.")
+                offset_container['offset'] = None
+                last_token = selector.active_token
+
+            # Wrap polling in safe_execute
+            updates = safe_execute(
+                get_updates, offset_container['offset'],
+                component="bot",
+                operation="polling",
+                max_retries=1,
+                fallback_value=[],
+                notify=False
+            )
+
+            for update in updates:
+                process_single_update(update, offset_container)
+
+            time.sleep(1)
+
+        except Exception as e:
+            log(f"❌ Bot polling error: {e}")
+            time.sleep(5)
+
+
+if __name__ == "__main__":
+    start_bot()

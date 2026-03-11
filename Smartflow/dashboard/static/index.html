@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relay AI | Intelligence Dashboard</title>
+    <meta name="description"
+        content="Relay AI v5.0 — Autonomous Intelligence Dashboard with Chat, Research, and System Monitoring">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- System Alert Banner -->
+    <div id="system-alert-banner" class="system-banner">
+        <div class="banner-content">
+            <div class="banner-visual">
+                <div class="banner-pulse"></div>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+                </svg>
+            </div>
+            <div class="banner-text">
+                <h4>RELIABILITY ALERT</h4>
+                <p>System metrics are outside optimal range.</p>
+            </div>
+        </div>
+        <button class="banner-action">RESTORE STABILITY</button>
+    </div>
+
+    <div class="app-layout">
+        <!-- ═══════════════════════════════════ -->
+        <!-- LEFT SIDEBAR — Chat History        -->
+        <!-- ═══════════════════════════════════ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">RELAY AI</span>
+                    <span class="version-tag">v5.0</span>
+                </div>
+                <button class="new-chat-btn" id="new-chat-btn" onclick="createNewChat()" title="New Chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Search Chats -->
+            <div class="sidebar-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" id="chat-search" placeholder="Search conversations..."
+                    oninput="filterChats(this.value)">
+            </div>
+
+            <!-- Chat List -->
+            <div class="chat-list" id="chat-list">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="system-pulse" id="sidebar-pulse">
+                    <div class="pulse-dot"></div>
+                    <span id="sidebar-status">System Online</span>
+                </div>
+                <div class="sidebar-links">
+                    <a href="docs.html" class="sidebar-link">📖 Docs</a>
+                    <button class="sidebar-link" onclick="toggleView('system')">⚙️ System</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ═══════════════════════════════════ -->
+        <!-- MAIN CONTENT AREA                  -->
+        <!-- ═══════════════════════════════════ -->
+        <main class="main-content" id="main-content">
+            <!-- View: Chat (default) -->
+            <div class="chat-view" id="chat-view">
+                <!-- Chat Header -->
+                <div class="chat-header" id="chat-header">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 12h18M3 6h18M3 18h18" />
+                        </svg>
+                    </button>
+                    <div class="chat-title-area">
+                        <h2 id="chat-title">New Conversation</h2>
+                        <span class="chat-subtitle" id="chat-subtitle">Ask anything — research, code, analysis</span>
+                    </div>
+                    <div class="chat-header-actions">
+                        <div class="model-badge" id="model-badge">
+                            <span class="model-dot"></span>
+                            <select id="model-select" onchange="switchModel(this.value)">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+                        <div class="health-badge" id="health-badge">
+                            <div class="health-pulse"></div>
+                            <span id="health-score">100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Welcome Screen -->
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="welcome-logo">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)"
+                                stroke-width="1.5">
+                                <defs>
+                                    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#818cf8" />
+                                        <stop offset="100%" style="stop-color:#34d399" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                                <path d="M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <h1 class="welcome-title">Relay AI <span>v5.0</span></h1>
+                        <p class="welcome-subtitle">Autonomous Intelligence Engine</p>
+                        <div class="quick-actions">
+                            <button class="quick-action" onclick="quickSend('/web latest AI trends 2025')">
+                                <span class="qa-icon">🌐</span>
+                                <div class="qa-text"><strong>Web Search</strong><span>Search the internet with
+                                        AI-powered enrichment</span></div>
+                            </button>
+                            <button class="quick-action"
+                                onclick="quickSend('/react Analyze the current system architecture')">
+                                <span class="qa-icon">🔬</span>
+                                <div class="qa-text"><strong>Deep Research</strong><span>Multi-step research with
+                                        reasoning chain</span></div>
+                            </button>
+                            <button class="quick-action" onclick="quickSend('/health')">
+                                <span class="qa-icon">🩺</span>
+                                <div class="qa-text"><strong>System Health</strong><span>Full diagnostic and performance
+                                        report</span></div>
+                            </button>
+                            <button class="quick-action" onclick="quickSend('/web_history')">
+                                <span class="qa-icon">📜</span>
+                                <div class="qa-text"><strong>Search History</strong><span>Browse past web research
+                                        results</span></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-area" id="chat-input-area">
+                    <div class="input-container">
+                        <textarea id="chat-input" placeholder="Message Relay AI..." rows="1"
+                            onkeydown="handleInputKey(event)" oninput="autoGrow(this)"></textarea>
+                        <button class="send-button" id="send-button" onclick="sendMessage()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M22 2L11 13" />
+                                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="input-hints">
+                        <span>Commands: <code>/web</code> <code>/react</code> <code>/web_deep</code>
+                            <code>/health</code> <code>/workspace</code></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: System Dashboard -->
+            <div class="system-view hidden" id="system-view">
+                <div class="system-header">
+                    <button class="back-btn" onclick="toggleView('chat')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                        Back to Chat
+                    </button>
+                    <h2>System Dashboard</h2>
+                </div>
+
+                <!-- Telemetry Bar -->
+                <div class="telemetry-bar">
+                    <div class="telemetry-item">
+                        <span class="tel-label">HEALTH</span>
+                        <span id="sys-health" class="tel-value">100%</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="tel-label">CPU</span>
+                        <span id="sys-cpu" class="tel-value">0%</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="tel-label">MEMORY</span>
+                        <span id="sys-ram" class="tel-value">0%</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="tel-label">RAG CHUNKS</span>
+                        <span id="sys-rag" class="tel-value">0</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="tel-label">WEB SEARCHES</span>
+                        <span id="sys-web" class="tel-value">0/5</span>
+                    </div>
+                </div>
+
+                <!-- Agent Grid -->
+                <div class="agent-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Orchestrator</h3><span class="role-tag">LEAD</span>
+                        </div>
+                        <div class="card-content" id="status-Orchestrator">Initialising...</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Researcher</h3><span class="role-tag">DOCS</span>
+                        </div>
+                        <div class="card-content" id="status-Researcher">Initialising...</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Developer</h3><span class="role-tag">CODE</span>
+                        </div>
+                        <div class="card-content" id="status-Developer">Initialising...</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Critic</h3><span class="role-tag">AUDIT</span>
+                        </div>
+                        <div class="card-content" id="status-Critic">Initialising...</div>
+                    </div>
+                </div>
+
+                <!-- Live Log Terminal -->
+                <div class="log-container">
+                    <div class="log-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <span class="log-title">LIVE SYSTEM STREAM</span>
+                    </div>
+                    <div class="log-content" id="log-content">
+                        <div class="log-entry"><span class="log-time">[--:--:--]</span><span
+                                class="log-sender">System:</span> Awaiting connection...</div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="system-controls">
+                    <button class="btn btn-warning" onclick="controlSystem('resume')">▶ RESUME</button>
+                    <button class="btn btn-primary" onclick="controlSystem('stop')">⏸ PAUSE</button>
+                    <button class="btn btn-danger" onclick="controlSystem('terminate')">🛑 TERMINATE</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

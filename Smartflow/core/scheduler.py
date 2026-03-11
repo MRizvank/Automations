@@ -1,9 +1,8 @@
 import schedule
 import time
 from core.runner import run_daily_talktime
-from jobs.summary_weekly import run_weekly_talktime_summary
-from jobs.summary_monthly import run_monthly_talktime_summary
-
+from jobs.report_job import run_weekly_talktime_summary, run_monthly_talktime_summary
+from core.logger import log
 
 def start_scheduler():
     # Midday
@@ -21,10 +20,18 @@ def start_scheduler():
     # Monthly summary every 30 days
     schedule.every(30).days.do(run_monthly_talktime_summary)
 
-    print("📅 Smartflow Scheduler Started...")
+    log("📅 Relay Scheduler Started...")
+
+    last_heartbeat = time.time()
 
     while True:
         schedule.run_pending()
+        
+        # Log heartbeat every hour
+        if time.time() - last_heartbeat > 3600:
+            log("💓 Scheduler Heartbeat: Service is active and waiting for next job.")
+            last_heartbeat = time.time()
+            
         time.sleep(30)
 
 

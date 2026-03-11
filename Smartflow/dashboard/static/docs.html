@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guide | Relay AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        .docs-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            line-height: 1.8;
+        }
+
+        .doc-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        code {
+            background: rgba(129, 140, 248, 0.1);
+            color: var(--primary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono';
+            font-size: 0.9em;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .feature-item h4 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .back-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="docs-container">
+        <a href="index.html" class="back-link">← BACK TO DASHBOARD</a>
+
+        <header
+            style="background: transparent; border: none; padding: 0; box-shadow: none; backdrop-filter: none; display: block; margin-bottom: 4rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">OPERATOR GUIDE</h1>
+            <p style="color: var(--text-dim); font-size: 1.1rem;">Official documentation for the Relay AI Management
+                Panel (v4.0)</p>
+        </header>
+
+        <section class="doc-section">
+            <h2>🌍 Web & Memory Discipline (v4.0)</h2>
+            <p>The dashboard reflects the **v4.0 Hardened Architecture**. This version introduces strict resource and
+                logic guards to prevent infinite loops and memory contamination.</p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>Web Search Cap</h4>
+                    <p>Agents are limited to **2 consecutive searches** per task. Queries must include specific Domain +
+                        Product + Keyword.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>RAG Indexing Gate</h4>
+                    <p>Only verified content **> 1500 characters** is indexed. Automatic snippet indexing is disabled to
+                        maintain high signal-to-noise ratio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>🤖 FSM & Multi-Agent Control</h2>
+            <p>Monitor the **Orchestrator, Researcher, Developer, and Critic** in real-time. The system follows a strict
+                **Finite State Machine (FSM)**: <code>INIT → DEVELOP → TEST → STAGE → REVIEW → PROMOTE → REPORT</code>.
+            </p>
+            <ul>
+                <li><strong>State Indicator:</strong> The top bar displays the current mission phase.</li>
+                <li><strong>Telemetry:</strong> Real-time tracking of Prompt/Completion tokens and LLM latency.</li>
+                <li><strong>Verified State:</strong> Developers must explicitly verify tool outputs as "Valid" before
+                    proceeding to the next FSM state.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section">
+            <h2>⚙️ Multi-Role Model Routing</h2>
+            <p>Relay v4.0 uses specialized model assignment to reduce latency and improve coding accuracy.</p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>Role-Based Models</h4>
+                    <p>Orchestrator uses fast 1B models, while Developer uses high-capacity Coder models for reliable
+                        logic.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Token Caps</h4>
+                    <p>Analysis and reasoning are capped at **200 tokens** to ensure crisp, action-oriented responses.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>🧹 Resource Cleanup</h2>
+            <p>Use the <strong><code>/sys_clean</code></strong> command if health metrics drop below 60%. It clears
+                orphaned browser instances and resets mission states for recovery.</p>
+        </section>
+
+        <footer style="margin-top: 5rem; color: var(--text-dim); font-size: 0.8rem; text-align: center;">
+            <p>Relay Intelligence Architecture © 2026</p>
+        </footer>
+    </div>
+</body>
+
+</html>

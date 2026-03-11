@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-03-10T16:01:38.627124",
+  "overall": {
+    "error_rate": 0.0,
+    "avg_latency_ms": 7985.09,
+    "p95_latency_ms": 15078.23
+  },
+  "per_component": {
+    "bot": {
+      "error_rate": 0.0,
+      "avg_latency_ms": 7985.09,
+      "p95_latency_ms": 15078.23,
+      "total_ops": 2
+    }
+  },
+  "model_latency": {},
+  "tool_success_rates": {},
+  "agent_steps": {},
+  "cost_summary": {},
+  "alerts": []
+}

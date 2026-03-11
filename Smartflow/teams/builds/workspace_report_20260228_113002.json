@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-02-28 11:30:02",
+  "features": 1,
+  "tests": 0,
+  "staged": 1,
+  "builds": 0,
+  "recent_actions": [
+    {
+      "timestamp": "2026-02-28 11:29:28",
+      "action": "create",
+      "target": "features/hello_test.py",
+      "details": "Created file (31 bytes)"
+    },
+    {
+      "timestamp": "2026-02-28 11:29:35",
+      "action": "execute",
+      "target": "features/hello_test.py",
+      "details": "rc=1, 0.14s"
+    },
+    {
+      "timestamp": "2026-02-28 11:29:44",
+      "action": "execute",
+      "target": "features/hello_test.py",
+      "details": "rc=1, 0.09s"
+    },
+    {
+      "timestamp": "2026-02-28 11:29:53",
+      "action": "create",
+      "target": "features/hello_test.py",
+      "details": "Created file (15 bytes)"
+    },
+    {
+      "timestamp": "2026-02-28 11:29:53",
+      "action": "execute",
+      "target": "features/hello_test.py",
+      "details": "rc=0, 0.05s"
+    },
+    {
+      "timestamp": "2026-02-28 11:30:02",
+      "action": "stage",
+      "target": "features/hello_test.py",
+      "details": "Staged to hello_test.py"
+    }
+  ],
+  "staged_details": [
+    {
+      "file": "hello_test.py",
+      "status": "pending_review",
+      "description": "Test feature",
+      "staged_at": "2026-02-28 11:30:02"
+    }
+  ]
+}

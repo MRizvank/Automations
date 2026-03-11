@@ -1,6 +1,6 @@
 import requests
 from typing import List, Dict
-from core.utils import log
+from core.logger import log
 
 OLLAMA_API = "http://localhost:11434/api/tags"
 OLLAMA_LIBRARY_SEARCH = "https://ollama.com/search?c=tools"

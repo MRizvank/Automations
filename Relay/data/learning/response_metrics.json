@@ -1,0 +1,74 @@
+{
+  "qwen2.5:7b-instruct-q4_K_M": {
+    "total_calls": 55,
+    "total_latency": 2355.1699999999996,
+    "success_count": 52,
+    "fail_count": 3,
+    "avg_latency": 42.82,
+    "success_rate": 0.945,
+    "last_used": "2026-03-11T14:31:45.610317"
+  },
+  "model_a": {
+    "total_calls": 4,
+    "total_latency": 44.0,
+    "success_count": 4,
+    "fail_count": 0,
+    "avg_latency": 11.0,
+    "success_rate": 1.0,
+    "last_used": "2026-02-27T16:06:03.672515"
+  },
+  "model_b": {
+    "total_calls": 4,
+    "total_latency": 110.0,
+    "success_count": 2,
+    "fail_count": 2,
+    "avg_latency": 27.5,
+    "success_rate": 0.5,
+    "last_used": "2026-02-27T16:06:03.687441"
+  },
+  "test_model": {
+    "total_calls": 10,
+    "total_latency": 20.0,
+    "success_count": 10,
+    "fail_count": 0,
+    "avg_latency": 2.0,
+    "success_rate": 1.0,
+    "last_used": "2026-02-28T12:14:39.618365"
+  },
+  "orchestrator": {
+    "total_calls": 2,
+    "total_latency": 0.16,
+    "success_count": 0,
+    "fail_count": 2,
+    "avg_latency": 0.08,
+    "success_rate": 0.0,
+    "last_used": "2026-02-28T12:31:46.694276"
+  },
+  "llama3.2:3b": {
+    "total_calls": 6,
+    "total_latency": 167.79000000000002,
+    "success_count": 6,
+    "fail_count": 0,
+    "avg_latency": 27.97,
+    "success_rate": 1.0,
+    "last_used": "2026-03-11T14:42:15.645471"
+  },
+  "qwen2.5-coder:7b-instruct-q4_K_M": {
+    "total_calls": 35,
+    "total_latency": 1393.7499999999998,
+    "success_count": 34,
+    "fail_count": 1,
+    "avg_latency": 39.82,
+    "success_rate": 0.971,
+    "last_used": "2026-03-11T14:36:56.131687"
+  },
+  "llama3.2:1b": {
+    "total_calls": 4,
+    "total_latency": 86.31,
+    "success_count": 4,
+    "fail_count": 0,
+    "avg_latency": 21.58,
+    "success_rate": 1.0,
+    "last_used": "2026-03-11T14:41:52.651089"
+  }
+}

@@ -1,5 +1,5 @@
-from jobs.talktime import run_talktime_automation
-from services.telegram import send_telegram_message
+from jobs.talktime_job import run_talktime_automation
+from services.telegram_service import send_telegram_message
 from datetime import datetime
 from core.performance import save_daily_performance
 import os

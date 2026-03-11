@@ -1,0 +1,36 @@
+{
+  "test_category": {
+    "test_key": {
+      "value": "test_value",
+      "learned_at": "2026-02-27T16:06:03.695303",
+      "confidence": 2
+    }
+  },
+  "test_cat": {
+    "test_key": {
+      "value": "test_value",
+      "learned_at": "2026-02-28T12:14:39.628289",
+      "confidence": 10
+    }
+  },
+  "react_goals": {
+    "find about nestJs": {
+      "value": {
+        "steps_taken": 5,
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "elapsed_s": 73.75
+      },
+      "learned_at": "2026-03-10T16:28:48.460819",
+      "confidence": 1
+    },
+    "latest ai trends": {
+      "value": {
+        "steps_taken": 2,
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "elapsed_s": 53.91
+      },
+      "learned_at": "2026-03-10T16:30:17.730877",
+      "confidence": 1
+    }
+  }
+}

@@ -1,8 +1,8 @@
-from services.llm import call_model, PRIMARY_MODEL, FALLBACK_MODEL
+from services.llm_service import call_model, ANALYSIS_MODEL, FALLBACK_MODEL
 
 def get_second_opinion(prompt):
 
-    primary_response = call_model(PRIMARY_MODEL, prompt)
+    primary_response = call_model(ANALYSIS_MODEL, prompt)
     fallback_response = call_model(FALLBACK_MODEL, prompt)
 
     return {

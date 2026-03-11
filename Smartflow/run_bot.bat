@@ -1,5 +1,5 @@
 @echo off
-title Smartflow Telegram Bot
-echo 🤖 Starting Smartflow Telegram Bot...
+title Relay Telegram Bot
+echo 🤖 Starting Relay Telegram Bot...
 python main.py --mode bot
 pause
