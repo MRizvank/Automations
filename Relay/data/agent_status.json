@@ -1,1 +1,1 @@
-{"state": "Active", "mission_state": "INIT", "session_id": "20260311_142314", "agents": {"Orchestrator": "Idle", "Researcher": "Idle", "Developer": "Idle", "Critic": "Idle"}, "last_update": 1773220335.6978807}
+{"state": "Finalised", "mission_state": "INIT", "session_id": "20260311_142314", "agents": {"Orchestrator": "Idle", "Researcher": "Idle", "Developer": "Idle", "Critic": "Idle"}, "last_update": 1773220551.793195}

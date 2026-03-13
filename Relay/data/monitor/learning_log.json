@@ -652,5 +652,25 @@
       "to": "moderate",
       "score": 70
     }
+  },
+  {
+    "timestamp": "2026-03-11T14:43:39.873013",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 100
+    }
+  },
+  {
+    "timestamp": "2026-03-11T17:38:10.351096",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-235 (run_talktime_automation)",
+      "error_type": "MaxRetryError",
+      "error_msg": "HTTPConnectionPool(host='localhost', port=56155): Max retries exceeded with url: /session/ff82145e8d46dad8d3dc786970797a82/element (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=56155): Failed to establish a new connection: [WinError 10061] No connection could be made because t",
+      "timestamp": "2026-03-11T17:38:10.340759"
+    }
   }
 ]

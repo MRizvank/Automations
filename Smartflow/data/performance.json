@@ -66,5 +66,35 @@
         "date": "2026-03-11 12:35:23.652568",
         "completed_at": "2026-03-11 12:36:36.072453",
         "status": "Completed"
+    },
+    {
+        "date": "2026-03-11 15:35:15.970617",
+        "completed_at": "2026-03-11 15:36:41.883692",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-11 17:35:13.156800",
+        "status": "Failed",
+        "error": "HTTPConnectionPool(host='localhost', port=50978): Max retries exceeded with url: /session/978f78ff9486262d1e4befaf98e3e286/refresh (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=50978): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "date": "2026-03-12 12:35:11.471391",
+        "completed_at": "2026-03-12 12:37:53.968248",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-12 15:35:03.492971",
+        "completed_at": "2026-03-12 15:37:34.260591",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-12 17:35:26.730637",
+        "completed_at": "2026-03-12 17:37:03.962958",
+        "status": "Completed"
+    },
+    {
+        "date": "2026-03-13 12:35:22.515879",
+        "completed_at": "2026-03-13 12:36:29.465178",
+        "status": "Completed"
     }
 ]

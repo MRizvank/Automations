@@ -780,5 +780,230 @@
       "error_msg": "string indices must be integers, not 'str'",
       "timestamp": "2026-03-10T15:50:42.386069"
     }
+  },
+  {
+    "timestamp": "2026-03-12T15:56:22.923181",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T16:04:52.754393",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T16:08:57.671836",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T16:11:00.919394",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T16:19:09.394338",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T16:21:33.437789",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T16:35:48.140872",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T16:39:53.366638",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:04:16.675215",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:10:44.415578",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:19:02.413157",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:21:04.404228",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:29:13.697517",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:35:20.982209",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:37:23.724380",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:39:24.805027",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:41:26.778060",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:45:32.118747",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:47:38.519627",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:49:41.785137",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:53:46.770912",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:55:50.036907",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:57:53.153153",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-12T17:59:56.286418",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T12:41:09.267260",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
   }
 ]
