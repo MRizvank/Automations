@@ -75,7 +75,7 @@ def init_monitor(chat_id):
 
 def handle_help(chat_id):
     msg = (
-        "🤖 *Relay AI Operator v4.0*\n"
+        "🤖 *Relay AI Operator v5.0 Pro*\n"
         "──────────────────\n\n"
         "*⚡ AUTOMATION*\n"
         "• 📞 `Talktime` → Process daily report\n"

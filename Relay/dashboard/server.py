@@ -52,6 +52,8 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_list_models()
         elif parsed_path.path == "/api/session_details":
             self.handle_session_details()
+        elif parsed_path.path == "/api/download":
+            self.handle_download()
         else:
             super().do_GET()
 
@@ -64,7 +66,15 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         elif parsed_path.path == "/api/models":
             self.handle_set_model()
 
-    # ─── Command API ──────────────────────────────
+    def do_OPTIONS(self):
+        """Handle CORS preflight requests from the web UI."""
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    # ─── Command API ───────────────────────────────
     def handle_command_api(self):
         content_length = int(self.headers.get('Content-Length', 0))
         post_data = self.rfile.read(content_length)
@@ -79,21 +89,23 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             from core.bot_router import route_command
             from core.logger import log
             from core.memory import save_message, load_chat_history
-            from services.llm_service import ask_llm
-            from services.telegram_service import send_telegram_message
+            from services.llm_service import ask_llm, SYSTEM_PROMPT
 
             log(f"📩 [WebUI]: {cmd}")
 
             if route_command(cmd, cid):
                 return
 
-            # Fallback to standard LLM chat
+            # Fallback: standard LLM chat with correct system context
             try:
                 save_message(cid, "user", cmd)
                 history = load_chat_history(cid, limit=15)
-                response = ask_llm(history)
+                # Prepend system prompt so the AI knows its role
+                messages = [{"role": "system", "content": SYSTEM_PROMPT}] + history
+                response = ask_llm(messages)
                 save_message(cid, "assistant", response)
-                log(f"🧠 [AI]: {response[:200]}")
+                # Log so the response appears in the dashboard live stream
+                log(f"🧠 [AI]: {response[:400]}")
             except Exception as e:
                 log(f"❌ LLM Error: {e}")
 
@@ -330,6 +342,43 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             json.dump(control_data, f)
 
         self._json_response({"status": "ok", "message": f"Command '{action}' pending for {control_data.get('session_id', 'system')}"})
+
+    def handle_download(self):
+        """GET /api/download?file=<path> — download a file."""
+        query = parse_qs(urlparse(self.path).query)
+        file_path = query.get("file", [None])[0]
+        
+        if not file_path:
+            self._json_response({"error": "No file path provided"}, code=400)
+            return
+
+        # Security check: Only allow files from specific directories
+        abs_path = os.path.abspath(file_path)
+        base_dir = os.path.abspath(os.getcwd())
+        
+        allowed_paths = [
+            os.path.join(base_dir, "reports"),
+            os.path.join(base_dir, "data"),
+            os.path.join(base_dir, "logs")
+        ]
+        
+        is_allowed = any(abs_path.startswith(os.path.abspath(p)) for p in allowed_paths)
+        
+        if not is_allowed or not os.path.exists(abs_path) or os.path.isdir(abs_path):
+            self._json_response({"error": "File not found or access denied"}, code=404)
+            return
+
+        try:
+            filename = os.path.basename(abs_path)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+            self.send_header("Content-Length", str(os.path.getsize(abs_path)))
+            self.end_headers()
+            with open(abs_path, "rb") as f:
+                self.wfile.write(f.read())
+        except Exception as e:
+            print(f"❌ Download error: {e}")
 
     # ─── Utility ──────────────────────────────────
     def _json_response(self, data, code=200):

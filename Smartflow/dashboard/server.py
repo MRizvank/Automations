@@ -75,6 +75,9 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             elif path == "/api/chat":
                 if not self.check_auth(): return
                 self.handle_get_chat()
+            elif path == "/api/download":
+                if not self.check_auth(): return
+                self.handle_download()
             elif path == "/api/web_history":
                 if not self.check_auth(): return
                 self.handle_web_history()
@@ -192,7 +195,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             # Fallback to standard LLM chat
             try:
                 save_message(cid, "user", cmd)
-                history = load_chat_history(cid, limit=15)
+                history = load_chat_history(cid, limit=25)
                 response = ask_llm(history)
                 save_message(cid, "assistant", response)
                 log(f"🧠 [AI]: {response[:200]}")
@@ -565,8 +568,8 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 return
             
             try:
-                history = load_chat_history(cid, limit=15)
-                sys_msg = {"role": "system", "content": "You are the Relay v5.0 AI Interface. Be proactive, professional, and concise. You are running on Windows."}
+                history = load_chat_history(cid, limit=25)
+                sys_msg = {"role": "system", "content": "You are the Relay v5.0 Pro AI Interface. Be proactive, professional, and detailed. You are running on Windows. Provide code solutions in Markdown blocks."}
                 response = ask_llm([sys_msg] + history)
                 save_message(cid, "assistant", response)
                 log(f"🧠 [AI → Chat {cid}]: {response[:200]}")
@@ -619,6 +622,46 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             self._json_response({"history": history})
         except Exception as e:
             self._json_response({"error": str(e)}, code=500)
+
+    def handle_download(self):
+        """GET /api/download?file=<path> — download a file."""
+        query = parse_qs(urlparse(self.path).query)
+        file_path = query.get("file", [None])[0]
+        
+        if not file_path:
+            self._json_response({"error": "No file path provided"}, code=400)
+            return
+
+        # Security check: Only allow files from specific directories
+        # Normalize paths for Windows
+        abs_path = os.path.abspath(file_path)
+        base_dir = os.path.abspath(os.getcwd())
+        
+        allowed_paths = [
+            os.path.join(base_dir, "reports"),
+            os.path.join(base_dir, "data"),
+            os.path.join(base_dir, "tmp"),
+            os.path.join(base_dir, "logs")
+        ]
+        
+        is_allowed = any(abs_path.startswith(os.path.abspath(p)) for p in allowed_paths)
+        
+        if not is_allowed or not os.path.exists(abs_path) or os.path.isdir(abs_path):
+            self._json_response({"error": "File not found or access denied"}, code=404)
+            return
+
+        try:
+            filename = os.path.basename(abs_path)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+            self.send_header("Content-Length", str(os.path.getsize(abs_path)))
+            self.end_headers()
+            with open(abs_path, "rb") as f:
+                self.wfile.write(f.read())
+        except Exception as e:
+            # We can't send JSON here if headers were already sent, but TCPServer handles this
+            print(f"❌ Download error: {e}")
 
 
 # Run Server

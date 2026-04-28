@@ -621,3 +621,47 @@ header {
     border-radius: 50%;
     box-shadow: 0 0 8px var(--secondary);
 }
+
+/* Log Download Box */
+.log-download-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(129, 140, 248, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 4px 0;
+    transition: all 0.2s;
+}
+
+.log-download-box:hover {
+    background: rgba(129, 140, 248, 0.2);
+    border-color: var(--primary);
+}
+
+.download-icon {
+    font-size: 1rem;
+}
+
+.download-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.download-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.download-link {
+    font-size: 0.65rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.download-link:hover {
+    text-decoration: underline;
+}

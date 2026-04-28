@@ -257,6 +257,18 @@ function formatContent(text) {
     // Links
     formatted = formatted.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" style="color: var(--accent); text-decoration: underline;">$1</a>');
 
+    // Download links [DOWNLOAD:path/to/file]
+    formatted = formatted.replace(/\[DOWNLOAD:([^\]]+)\]/g, (match, path) => {
+        const fileName = path.split(/[/\\]/).pop();
+        return `<div class="download-box">
+            <div class="download-icon">📄</div>
+            <div class="download-info">
+                <div class="download-name">${escapeHtml(fileName)}</div>
+                <a href="/api/download?file=${encodeURIComponent(path)}" class="download-link" download>Download File</a>
+            </div>
+        </div>`;
+    });
+
     return formatted;
 }
 
@@ -486,7 +498,7 @@ async function updateSystemDashboard() {
                         <div class="log-entry">
                             <span class="log-time">[${log.time}]</span>
                             <span class="log-sender">${log.sender}:</span>
-                            ${log.content}
+                            ${formatContent(log.content)}
                         </div>
                     `).join('');
                     logContainer.scrollTop = logContainer.scrollHeight;

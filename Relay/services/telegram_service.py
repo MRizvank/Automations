@@ -34,9 +34,6 @@ class BotSelector:
         try:
             response = requests.get(url, timeout=10)
             if response.status_code == 200:
-                # To check for 409 Conflict, we'd ideally try getUpdates, 
-                # but doing that here might interfere with polling.
-                # For now, we assume 200 OK means valid token.
                 return True
             log(f"⚠️ Bot #{self.current_index + 1} validation failed: {response.status_code}")
             return False
@@ -47,11 +44,25 @@ class BotSelector:
 # Global bot selector instance
 selector = BotSelector(TELEGRAM_BOT_TOKENS)
 
-def send_telegram_message(msg, reply_markup=None, chat_id=None):
-    """Send a text message via current active bot."""
-    # Intercept web dashboard messages and route to logs instead of Telegram
+
+def _is_webui_chat(chat_id):
+    """Check if a chat_id is from the web dashboard (not a real Telegram chat)."""
     if chat_id == 88888888:
-        log(f"📩 [System]: {msg}")
+        return True
+    try:
+        cid = int(chat_id)
+        if cid > 3000000000:  # Likely a WebUI-generated ID
+            return True
+    except (ValueError, TypeError):
+        pass
+    return False
+
+
+def send_telegram_message(msg, reply_markup=None, chat_id=None):
+    """Send a text message via current active bot with chunking and validation."""
+    # Route WebUI messages to log only — prevents Telegram 400 errors
+    if _is_webui_chat(chat_id):
+        log(f"📩 [WebUI {chat_id}]: {str(msg)[:200]}")
         return
 
     token = selector.active_token
@@ -61,28 +72,43 @@ def send_telegram_message(msg, reply_markup=None, chat_id=None):
         log("⚠️ Telegram configuration missing. Skipping message.")
         return
     
+    # Chunk large messages
+    def split_message(text, max_len=4000):
+        return [text[i:i+max_len] for i in range(0, len(text), max_len)]
+
+    chunks = split_message(str(msg))
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    data = {"chat_id": target_chat, "text": msg, "parse_mode": "Markdown"}
-    if reply_markup:
-        data["reply_markup"] = reply_markup
-        
-    try:
-        response = requests.post(url, data=data)
-        response.raise_for_status()
-    except Exception as e:
-        if "400 Client Error" in str(e):
-            log("⚠️ Markdown parse fallback triggered due to 400 Error...")
-            data.pop("parse_mode", None)
-            try:
-                response = requests.post(url, data=data)
+    
+    for i, chunk in enumerate(chunks):
+        data = {"chat_id": target_chat, "text": chunk, "parse_mode": "Markdown"}
+        if reply_markup and i == len(chunks) - 1:
+            data["reply_markup"] = reply_markup
+            
+        try:
+            response = requests.post(url, data=data, timeout=15)
+            
+            if response.status_code == 400:
+                # Markdown parse fallback
+                log(f"⚠️ Markdown parse fallback triggered -> chat_id={target_chat}")
+                data.pop("parse_mode", None)
+                try:
+                    response = requests.post(url, data=data, timeout=15)
+                    response.raise_for_status()
+                except Exception as e2:
+                    log(f"❌ Telegram send failed (fallback) -> chat_id={target_chat}: {e2}")
+                    return
+            else:
                 response.raise_for_status()
-            except Exception as e2:
-                log(f"❌ Failed to send Telegram message (fallback): {e2}")
-        else:
-            log(f"❌ Failed to send Telegram message: {e}")
+        except Exception as e:
+            log(f"❌ Telegram send failed -> chat_id={target_chat}: {e}")
+
 
 def send_telegram_file(path, chat_id=None):
     """Send a file via current active bot."""
+    if _is_webui_chat(chat_id):
+        log(f"📩 [WebUI {chat_id}]: File send skipped")
+        return
+
     token = selector.active_token
     target_chat = chat_id or TELEGRAM_CHAT_ID
     
@@ -97,10 +123,29 @@ def send_telegram_file(path, chat_id=None):
     url = f"https://api.telegram.org/bot{token}/sendDocument"
     try:
         with open(path, "rb") as f:
-            response = requests.post(url, files={"document": f}, data={"chat_id": target_chat})
+            response = requests.post(url, files={"document": f}, data={"chat_id": target_chat}, timeout=30)
             response.raise_for_status()
     except Exception as e:
-        log(f"❌ Failed to send Telegram file: {e}")
+        log(f"❌ Telegram file send failed -> chat_id={target_chat}: {e}")
+
+
+def send_typing_action(chat_id=None):
+    """Send typing indicator to show the bot is processing."""
+    if _is_webui_chat(chat_id):
+        return
+    
+    token = selector.active_token
+    target_chat = chat_id or TELEGRAM_CHAT_ID
+    
+    if not token or not target_chat:
+        return
+    
+    url = f"https://api.telegram.org/bot{token}/sendChatAction"
+    try:
+        requests.post(url, data={"chat_id": target_chat, "action": "typing"}, timeout=5)
+    except Exception:
+        pass  # Non-critical
+
 
 def get_updates(offset=None):
     """Get latest messages from current active bot."""
@@ -118,13 +163,14 @@ def get_updates(offset=None):
         if response.status_code == 409:
             log("🚫 Bot Conflict (409) detected. Attempting failover...")
             if selector.switch_bot():
-                return [] # Return empty and retry in next loop
+                return []  # Return empty and retry in next loop
         
         response.raise_for_status()
         return response.json().get("result", [])
     except Exception as e:
-        log(f"❌ Failed to get Telegram updates: {e}")
+        log(f"❌ Telegram polling failed: {e}")
         return []
+
 
 def switch_to_available_bot():
     """Try finding a working bot from the list."""

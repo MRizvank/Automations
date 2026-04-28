@@ -4,7 +4,7 @@ import json
 import os
 
 from config.settings import TELEGRAM_ALLOWED_USERS
-from services.telegram_service import send_telegram_message, get_updates, selector
+from services.telegram_service import send_telegram_message, send_typing_action, get_updates, selector
 from core.logger import log
 from core.bot_bridge import feed_input, is_waiting
 from core.memory import save_message, load_chat_history
@@ -42,7 +42,7 @@ def is_authorized(user_id):
 # MAIN BOT LOOP
 # ==========================================
 
-from core.reliability import safe_execute
+from core.reliability import safe_execute, structured_log
 
 def process_single_update(update, offset_container):
     """Process a single Telegram update in a safe wrapper."""
@@ -60,7 +60,15 @@ def process_single_update(update, offset_container):
     if not text:
         return
 
-    log(f"Message from {user_id}: {text}")
+    log(f"📩 Message from {user_id}: {text[:100]}")
+
+    # Structured log for every incoming message
+    structured_log(
+        component="bot",
+        operation="message_received",
+        status="success",
+        extra={"user_id": user_id, "chat_id": chat_id, "text_preview": text[:80]},
+    )
 
     # 1. Interactive job check
     if is_waiting(chat_id):
@@ -70,6 +78,13 @@ def process_single_update(update, offset_container):
     # 2. Authorization
     if not is_authorized(user_id):
         send_telegram_message(f"⚠️ Access Denied. ID: {user_id}", chat_id=chat_id)
+        log(f"🚫 Unauthorized access attempt from {user_id}")
+        structured_log(
+            component="bot",
+            operation="auth_check",
+            status="denied",
+            extra={"user_id": user_id},
+        )
         return
 
     # 3. Approval Workflow
@@ -83,17 +98,44 @@ def process_single_update(update, offset_container):
     # 5. AI Chat Section
     def chat_logic():
         save_message(chat_id, "user", text)
-        history = load_chat_history(chat_id, limit=15)
+        history = load_chat_history(chat_id, limit=25)
+        
+        # Show typing indicator while LLM processes
+        send_typing_action(chat_id=chat_id)
         
         # Inject System Awareness
         sys_msg = {
             "role": "system", 
-            "content": "You are the Relay v4.0 AI Interface. Be proactive, professional, and concise. You are running on Windows."
+            "content": "You are the Relay v5.0 Pro AI Interface. Be proactive, professional, and detailed. You are running on Windows. Provide code solutions in Markdown blocks. To send a file to the user, include '[DOWNLOAD:path/to/file]' in your response."
         }
         
+        start = time.time()
         response = ask_llm([sys_msg] + history)
+        elapsed = round(time.time() - start, 2)
+        
         save_message(chat_id, "assistant", response)
         send_telegram_message(response, chat_id=chat_id)
+
+        # Handle automated file delivery
+        import re
+        file_matches = re.findall(r'\[DOWNLOAD:([^\]]+)\]', response)
+        for fpath in file_matches:
+            fpath = fpath.strip().replace('"', '').replace("'", "")
+            if os.path.exists(fpath):
+                from services.telegram_service import send_telegram_file
+                send_telegram_file(fpath, chat_id=chat_id)
+        
+        # Log chat interaction
+        structured_log(
+            component="bot",
+            operation="ai_chat",
+            status="success",
+            latency_ms=round(elapsed * 1000),
+            extra={
+                "chat_id": chat_id,
+                "response_length": len(response),
+            },
+        )
         return True
 
     safe_execute(

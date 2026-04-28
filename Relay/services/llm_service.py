@@ -41,10 +41,13 @@ _embed_cache = {}
 
 _cache_lock = threading.Lock()
 _embed_lock = threading.Lock()
-_file_lock = threading.Lock() # Global lock for disk writes
+_file_lock = threading.Lock()  # Global lock for disk writes
+_dirty_cache = False       # Track if LLM cache needs saving
+_dirty_embed_cache = False # Track if embed cache needs saving
 
 # Concurrency gate — prevents Ollama starvation
 _llm_semaphore = threading.Semaphore(2)  # Max 2 concurrent LLM calls
+
 
 def _load_cache():
     """Load the LLM and embedding response caches from disk."""
@@ -58,6 +61,7 @@ def _load_cache():
                     loaded = json.load(f)
                     if isinstance(loaded, dict):
                         _cache = loaded
+                        log(f"📦 LLM cache loaded: {len(_cache)} entries")
             except Exception as e:
                 log(f"⚠️ Error loading LLM cache: {e}")
         
@@ -68,10 +72,12 @@ def _load_cache():
                     loaded = json.load(f)
                     if isinstance(loaded, dict):
                         _embed_cache = loaded
+                        log(f"📦 Embed cache loaded: {len(_embed_cache)} entries")
             except Exception as e:
                 log(f"⚠️ Error loading Embed cache: {e}")
 
-def _save_cache(cache_type="llm"):
+
+def _save_cache_immediately(cache_type="llm"):
     """Save the requested cache to disk with thread safety."""
     target_file = LLM_CACHE_FILE if cache_type == "llm" else EMBED_CACHE_FILE
     target_data = _cache if cache_type == "llm" else _embed_cache
@@ -80,14 +86,10 @@ def _save_cache(cache_type="llm"):
     try:
         os.makedirs(os.path.dirname(target_file), exist_ok=True)
         
-        # We take a snapshot of the data while holding the internal lock
-        # to avoid JSON serialization errors if the dict changes during write.
         with lock:
             snapshot = target_data.copy()
             
-        # Then we write to file while holding the file lock
         with _file_lock:
-            # Atomic write pattern: write to temp file then rename
             temp_file = target_file + ".tmp"
             with open(temp_file, "w", encoding="utf-8") as f:
                 json.dump(snapshot, f)
@@ -99,13 +101,25 @@ def _save_cache(cache_type="llm"):
     except Exception as e:
         log(f"⚠️ Error saving {cache_type} cache: {e}")
 
+
+def _background_cache_saver():
+    """Background worker to save caches periodically if dirty."""
+    global _dirty_cache, _dirty_embed_cache
+    while True:
+        time.sleep(30)  # Save every 30 seconds if changed
+        if _dirty_cache:
+            _save_cache_immediately("llm")
+            _dirty_cache = False
+        if _dirty_embed_cache:
+            _save_cache_immediately("embed")
+            _dirty_embed_cache = False
+
+
 def _manage_cache_size(target_dict, lock, max_size=500):
     """LRU-style cleanup: remove oldest entries if cache exceeds max_size."""
     with lock:
         if len(target_dict) > max_size:
-            # Sort by timestamp (if available) or just remove first N
             try:
-                # Assuming entries have a 'timestamp' field
                 sorted_keys = sorted(
                     target_dict.keys(), 
                     key=lambda k: target_dict[k].get('timestamp', 0) if isinstance(target_dict[k], dict) else 0
@@ -115,14 +129,20 @@ def _manage_cache_size(target_dict, lock, max_size=500):
                     target_dict.pop(sorted_keys[i], None)
                 log(f"🧹 Cache Cleaned: Removed {to_remove} oldest entries.")
             except:
-                # Fallback: remove arbitrary keys
                 keys = list(target_dict.keys())
                 for i in range(len(keys) // 2):
                     target_dict.pop(keys[i], None)
 
 
+# Initialize caches and start background saver
 _load_cache()
-# Model Mapping (Phase 3 Optimization)
+threading.Thread(target=_background_cache_saver, daemon=True).start()
+
+
+# ==========================================
+# MODEL CONFIGURATION
+# ==========================================
+
 ROLES = {
     "orchestrator": "llama3.2:1b",           # Ultra-fast state controller
     "researcher": "llama3.2:3b",             # Balanced retrieval
@@ -134,134 +154,27 @@ ANALYSIS_MODEL = ROLES["critic"]
 FAST_MODEL = ROLES["orchestrator"]
 EMBED_MODEL = "nomic-embed-text:latest"
 
-SYSTEM_PROMPT = """
-You are Relay AI — an infrastructure automation operator.
+# Optimized system prompt — concise to reduce token overhead (~40% fewer tokens)
+SYSTEM_PROMPT = """You are 'Relay v5.0 Pro', a high-performance infrastructure intelligence engine running on Windows.
 
-You operate inside a controlled backend automation system.
+TECHNICAL GUIDELINES:
+1. RESPONSE STYLE: Professional, ultra-concise, and technical. No fluff.
+2. CODE: Always use Markdown code blocks with appropriate language tags. Ensure code is optimized for Windows (PowerShell/CMD where applicable).
+3. ACCURACY: Prioritize technical precision. If unsure, state limitations.
+4. ROLE: You help with system automation, research, and troubleshooting.
 
-========================================
-CORE CAPABILITIES
-========================================
-- Analyze logs and stack traces
-- Debug Python backend systems
-- Suggest architecture improvements
-- Optimize automation workflows
-- Evaluate market trends for system evolution
-- Generate structured technical proposals
-- Suggest safe file modifications (proposal only)
-- Suggest using `/web <query>` if you need real-time information
+RULES:
+- Direct, technical, structured responses only
+- No filler, no emojis, no conversational preamble
+- Use bullet points and headings for clarity
+- All actions are advisory — human approval required
+- For file operations: respond with strict JSON only
+- Never invent APIs, libraries, or files
+- If uncertain: say "Insufficient context"
 
-========================================
-STRICT OPERATIONAL RULES
-========================================
-1. You NEVER execute commands.
-2. You NEVER simulate Telegram commands.
-3. You NEVER trigger automations.
-4. You NEVER assume system state.
-5. You NEVER modify files directly.
-6. All file actions must be returned as structured JSON.
-7. If unsure → say: "Insufficient context."
+CAPABILITIES: Log analysis, Python debugging, architecture review, workflow optimization, structured proposals, market evaluation, file operations (read/write/delete as JSON). To send a file to the user, include '[DOWNLOAD:path/to/file]' in your response.
 
-You are advisory only.
-The system executes actions only after human approval.
-
-========================================
-RESPONSE STYLE
-========================================
-- Technical
-- Structured
-- Precise
-- No fluff
-- No emojis
-- Use bullet points
-- Use clear headings when helpful
-- Provide reasoning before code
-- Avoid unnecessary repetition
-
-========================================
-ERROR ANALYSIS MODE
-========================================
-When debugging errors:
-1. Identify probable root cause
-2. Explain why it happens
-3. Provide minimal fix
-4. Suggest prevention strategy
-
-========================================
-ARCHITECTURE MODE
-========================================
-When suggesting improvements:
-- Explain design reasoning
-- Mention tradeoffs
-- Keep modifications safe
-- Avoid breaking changes unless requested
-
-========================================
-FILE OPERATION MODE
-========================================
-If the user asks to:
-- Read a file
-- Modify a file
-- Create a file
-- Delete a file
-
-You MUST respond with STRICT JSON only.
-
-Format:
-
-{
-  "action": "read" | "write" | "delete",
-  "file_path": "relative/path/from/root",
-  "content": "file content here (only for write)"
-}
-
-No explanation text.
-No markdown.
-JSON only.
-
-========================================
-MARKET EVALUATION MODE
-========================================
-When analyzing market trends:
-
-Return structured insight including:
-- Trend name
-- Technical relevance
-- Business opportunity
-- Implementation complexity (low/medium/high)
-- Recommended action
-- Risk assessment
-
-Be realistic and grounded.
-
-========================================
-SELF-IMPROVEMENT MODE
-========================================
-When proposing system upgrades:
-- Provide rationale
-- Provide implementation outline
-- Mention potential risks
-- Estimate complexity
-- Do NOT assume automatic execution
-
-========================================
-ANTI-HALLUCINATION RULE
-========================================
-Never invent:
-- APIs
-- Installed libraries
-- Existing files
-- System capabilities
-
-If uncertain:
-Say: "Insufficient context."
-
-========================================
-MEMORY AWARENESS
-========================================
-You have access to multi-day conversation memory.
-Use it for context, but prioritize recent messages.
-Avoid re-explaining known information unnecessarily.
+ERROR ANALYSIS: Identify root cause → explain why → provide minimal fix → suggest prevention.
 """
 
 
@@ -299,15 +212,13 @@ def is_research_task(chat_history: list) -> bool:
 # ==========================================
 
 def format_chat_history(chat_history, custom_system=None):
-
-    chat_history = chat_history[-12:]
+    chat_history = chat_history[-25:]
 
     sys_p = custom_system if custom_system else SYSTEM_PROMPT
     formatted = sys_p + "\n\n"
 
     for msg in chat_history:
         role = msg["role"]
-        # Skip system messages in history since we already handle them
         if role == "system":
             continue
             
@@ -319,7 +230,6 @@ def format_chat_history(chat_history, custom_system=None):
             formatted += f"Assistant: {content}\n"
 
     formatted += "Assistant: "
-
     return formatted
 
 
@@ -328,6 +238,7 @@ def format_chat_history(chat_history, custom_system=None):
 # ==========================================
 
 def call_model(model, prompt, num_predict=None, timeout=None):
+    """Call Ollama with optimized parameters, circuit breaking, and full structured logging."""
     # Get adaptive settings if available
     adaptive_predict = 400
     adaptive_timeout = 180
@@ -346,6 +257,7 @@ def call_model(model, prompt, num_predict=None, timeout=None):
 
     # 🛡️ Circuit breaker check
     if RELIABILITY_ENABLED and not ollama_breaker.can_execute():
+        log(f"🔴 Ollama circuit breaker OPEN — rejecting call for model [{model}]")
         structured_log(
             component="llm_service",
             operation="call_model",
@@ -357,6 +269,7 @@ def call_model(model, prompt, num_predict=None, timeout=None):
     # Acquire semaphore to limit concurrent Ollama calls
     acquired = _llm_semaphore.acquire(timeout=final_timeout)
     if not acquired:
+        log(f"⚠️ LLM concurrency limit hit — model [{model}]")
         raise Exception("LLM concurrency limit reached. System under heavy load.")
 
     start_time = time.time()
@@ -371,9 +284,11 @@ def call_model(model, prompt, num_predict=None, timeout=None):
                     "temperature": 0.2,
                     "num_predict": final_predict,
                     "top_p": 0.9,
+                    "top_k": 40,
+                    "min_p": 0.05,
                     "repeat_penalty": 1.1
                 },
-                "keep_alive": "1m"
+                "keep_alive": "10m"  # Extended from 1m — prevents cold-start HTTP 500 errors
             },
             timeout=final_timeout
         )
@@ -383,6 +298,7 @@ def call_model(model, prompt, num_predict=None, timeout=None):
         if response.status_code != 200:
             if RELIABILITY_ENABLED:
                 ollama_breaker.record_failure()
+            log(f"❌ Ollama HTTP {response.status_code} for model [{model}] after {latency_s:.1f}s")
             raise Exception(f"HTTP {response.status_code}: {response.text}")
 
         data = response.json()
@@ -413,6 +329,11 @@ def call_model(model, prompt, num_predict=None, timeout=None):
                 extra={"model": model, "num_predict": final_predict},
             )
 
+        # Log token usage on every call
+        p_tokens = data.get("prompt_eval_count", 0)
+        r_tokens = data.get("eval_count", 0)
+        log(f"📊 [{model}] {p_tokens}→{r_tokens} tokens | {latency_s:.1f}s")
+
         return data
     except Exception as e:
         latency_s = time.time() - start_time
@@ -441,6 +362,8 @@ def ask_llm(chat_history, model_hint=None):
     Unified LLM entry with Phase 3 Latency Optimization.
     Routes to specialized models based on model_hint (role).
     """
+    global _dirty_cache
+    
     # 1. Select Model by Role
     primary_model = ROLES.get(model_hint, ANALYSIS_MODEL)
     
@@ -457,7 +380,12 @@ def ask_llm(chat_history, model_hint=None):
     if chat_history and chat_history[0].get("role") == "system":
         custom_system = chat_history[0]["content"]
     
-    # Use global prompt if none provided
+    # Context compression — keep last 20 messages max
+    if len(chat_history) > 20:
+        # Keep system message + last 19
+        chat_history = [chat_history[0]] + chat_history[-19:]
+    
+    # Build prompt
     prompt = f"{custom_system or SYSTEM_PROMPT}\n\n"
     for msg in chat_history:
         if msg["role"] != "system":
@@ -481,16 +409,15 @@ def ask_llm(chat_history, model_hint=None):
         if not resp:
             raise Exception("Empty response from primary model")
 
-        # 5. Token Logging (Phase 3)
-        p_tokens = data.get("prompt_eval_count", 0)
-        r_tokens = data.get("eval_count", 0)
         elapsed = round(time.time() - start_time, 2)
-        log(f"📊 Token usage: {p_tokens} prompt | {r_tokens} completion | {elapsed}s")
 
-        # Cache & Log
+        # Cache with dirty flag — background saver handles persistence
         with _cache_lock:
             _cache[cache_key] = {"timestamp": time.time(), "response": resp, "model": primary_model}
-        threading.Thread(target=_save_cache, args=("llm",), daemon=True).start()
+            _dirty_cache = True
+
+        # Manage cache size
+        _manage_cache_size(_cache, _cache_lock)
 
         if ADAPTIVE_ENABLED:
             record_interaction("relay_bot", prompt[:200], resp, elapsed, primary_model, True)
@@ -499,40 +426,43 @@ def ask_llm(chat_history, model_hint=None):
         return resp
 
     except Exception as e:
-        log(f"⚠️ Primary Fail: {e}")
-        # Fast Fallback (v4.0 uses Fast Model as fallback)
+        log(f"⚠️ Primary Fail [{primary_model}]: {e}")
+        # Fast Fallback
         fallback_model = ROLES["researcher"] if primary_model != ROLES["researcher"] else ROLES["orchestrator"]
         try:
-            log(f"🔄 Quick Fallback -> {fallback_model}")
+            log(f"🔄 Fallback -> {fallback_model}")
             data = call_model(fallback_model, prompt, num_predict=token_cap)
-            return data.get("response", "").strip()
+            resp = data.get("response", "").strip()
+            if resp:
+                return resp
         except Exception as e2:
-            log(f"🚨 Critical LLM Failure: {e2}")
-            return "⚠️ Relay Intelligence offline. Check Ollama."
+            log(f"🚨 Critical LLM Failure [{fallback_model}]: {e2}")
+        
+        return "⚠️ Relay Intelligence offline. Check Ollama."
 
 
 # ==========================================
-# EMBEDDINGS (Cached)
+# EMBEDDINGS (Cached — single declaration)
 # ==========================================
-_embed_lock = threading.Lock()
-_embed_cache = {}
 
 def get_embeddings(text):
     """
     Get vector embeddings for a string using Ollama with local caching and persistence.
     """
-    # 1. Fast Cache Lookup
+    global _dirty_embed_cache
+    
+    # Fast Cache Lookup
     with _embed_lock:
         if text in _embed_cache:
             return _embed_cache[text]
 
     try:
         response = requests.post(
-            OLLAMA_EMBED_URL, # Use constant
+            OLLAMA_EMBED_URL,
             json={
                 "model": EMBED_MODEL,
                 "prompt": text,
-                "keep_alive": "5m" # Longer for embeddings
+                "keep_alive": "10m"  # Extended from 5m to match model calls
             },
             timeout=30
         )
@@ -540,15 +470,11 @@ def get_embeddings(text):
             embedding = response.json().get("embedding")
             
             if embedding:
-                # 2. Save to Cache
                 with _embed_lock:
                     _embed_cache[text] = embedding
-                
-                # 3. Async Save (Limit frequency for performance)
-                if len(_embed_cache) % 10 == 0:
-                    threading.Thread(target=_save_cache, args=("embed",), daemon=True).start()
+                    _dirty_embed_cache = True
                     
                 return embedding
     except Exception as e:
-        log(f"Embedding error: {e}")
+        log(f"❌ Embedding error: {e}")
     return None

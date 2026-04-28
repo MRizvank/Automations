@@ -78,7 +78,7 @@ def init_monitor(chat_id):
 
 def handle_help(chat_id):
     msg = (
-        "🤖 *Relay AI Operator v4.0*\n\n"
+        "🤖 *Relay AI Operator v5.0 Pro*\n\n"
         "*— Automation —*\n"
         "📞 Talktime → Run report\n"
         "📢 Campaign → Run automation\n\n"
@@ -738,21 +738,35 @@ def route_command(text, chat_id):
         
         def run_mas_thread(g, cid):
             from core.multi_agent import mas
-            from functools import partial
             
             # Helper to send agent messages back to telegram
             def _tg_update(text):
                 send_telegram_message(text, chat_id=cid)
                 
             mas.set_callback(_tg_update)
-            mas.start(goal=g) # Resets history and starts threads
+            mas.start(goal=g)  # Resets history and starts threads
             
-            # Wait for completion or timeout (max 300s)
-            for _ in range(30):
+            # Wait for completion or timeout (max 300s), with 10s polling
+            elapsed = 0
+            max_wait = 300
+            ping_interval = 60  # Send a "still working" ping every 60s
+
+            while elapsed < max_wait:
                 time.sleep(10)
-                if not mas.is_running: break
+                elapsed += 10
+                if not mas.is_running:
+                    break
+                # Keep the user informed on long sessions
+                if elapsed % ping_interval == 0 and mas.is_running:
+                    with mas._history_lock:
+                        msg_count = len(mas.history)
+                    send_telegram_message(
+                        f"⏳ MAS still working… ({elapsed}s elapsed, {msg_count} messages exchanged)",
+                        chat_id=cid
+                    )
             
-            mas.stop()
+            if mas.is_running:
+                mas.stop()
             send_telegram_message("🏁 *Multi-Agent Session completed.*", chat_id=cid)
             
         threading.Thread(target=run_mas_thread, args=(goal, chat_id), daemon=True).start()

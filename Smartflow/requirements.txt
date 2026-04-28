@@ -2,6 +2,7 @@ schedule
 python-dotenv
 requests
 selenium
+webdriver-manager
 pandas
 openpyxl
 anthropic

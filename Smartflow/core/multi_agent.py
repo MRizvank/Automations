@@ -88,8 +88,8 @@ class MultiAgentSystem:
                     break
 
                 # Decision logic: Only talk if named
-                content = msg["content"].lower()
-                sender = msg["sender"]
+                content = str(msg.get("content", "")).lower()
+                sender = str(msg.get("sender", ""))
                 
                 if "🏁" in content or "finished" in content:
                     log(f"🏁 Agent {name} sees end signal. Exiting.")
@@ -111,86 +111,48 @@ class MultiAgentSystem:
                     import random
                     time.sleep(random.uniform(0.1, 1.0))
                     
-                    # Sequential access to LLM to prevent local timeouts
-                    with self.lock:
-                        self.agent_states[name] = "Thinking..."
-                        self.update_status("Processing")
-                        log(f"🧠 Agent {name} is thinking...")
-                        
-                        agent_context = ""
-                        if name == "Researcher":
-                            # Researcher always checks the vector store for context
-                            try:
-                                search_results = store.search(msg["content"], top_n=3)
-                                if search_results:
-                                    agent_context = "\nTechnical Details from Docs:\n" + "\n".join([f"- {r['text']}" for r in search_results])
-                            except Exception as e:
-                                log(f"Search error for Researcher: {e}")
-                        
-                        GLOBAL_CONTEXT = f"""
-SYSTEM: You are an agent within the 'Relay v4.0' Intelligence Engine.
-MISSION STATE: {self.mission_state}
-Workspace: ./teams/ (full CRUD access).
-
-========================================
-KNOWLEDGE GAP PROTOCOL
-========================================
-1. AUTONOMOUS LEARNING: If you encounter unknown APIs or system states, trigger the Researcher to perform `/web` searches. 
-2. NO HALLUCINATION: Hallucinating system state is a critical mission failure.
-3. PERSISTENCE: All high-signal findings must be RAG-indexed via `ws_rag_index`.
-
-========================================
-RELAY WEB PROTOCOL v1.1 (UNIVERSAL)
-========================================
-- PHASE 1: REFINEMENT → Expand queries (news, facts, docs, general research).
-- PHASE 5: INDEXING → Only index high-value info (>1500 chars).
-- PHASE 6: SUMMARIZATION → Produces: Executive Summary, Fact Breakdown, Key Elements, Insights, Sources.
-- CONSTRAINTS: Max 3 searches. Max 2 extraction retries per URL.
-- VALIDATION: Content < 800 characters is INVALID. (Stop loop if scraping fails).
-
-RULES:
-- HIGH-SIGNAL REASONING: Reasoning must provide DETAILED architectural context. 
-- FORMAT: [Reasoning] <concise reasoning> [TOOL]: <name> [ARGS]: <json>
-- WEB DISCIPLINE: 
-    - Generic queries rejected. Must include domain, product, keywords.
-    - Max 2 searches per task. Escalate to Researcher if failing.
-- DEVELOPER DISCIPLINE: 
-    - Must verify tool output before next action.
-    - Mandatory state: "Content Valid" or "Content Invalid — Retrying".
-- RAG DISCIPLINE:
-    - Index only validated content via ws_rag_index (length > 1500 + relevance_confirmed=True).
-"""
-                        
-                        full_prompt = f"{GLOBAL_CONTEXT}\n\nROLE PROFILE:\n{role_prompt}\n{agent_context}"
-                        if self.summary:
-                            full_prompt = f"Previous Session Summary: {self.summary}\n\n" + full_prompt
-                        
+                    self.agent_states[name] = "Thinking..."
+                    self.update_status("Processing")
+                    log(f"🧠 Agent {name} is thinking...")
+                    
+                    agent_context = ""
+                    if name == "Researcher":
                         try:
-                            response = ask_llm([
-                                {"role": "system", "content": full_prompt}, 
-                                {"role": "user", "content": msg["content"]}
-                            ], model_hint=name.lower())
+                            search_results = store.search(msg["content"], top_n=3)
+                            if search_results:
+                                agent_context = "\nTechnical Details:\n" + "\n".join([f"- {r['text']}" for r in search_results])
                         except Exception as e:
-                            log(f"LLM Error for {name}: {e}")
-                            response = None
+                            log(f"Search error: {e}")
+                    
+                    GLOBAL_CONTEXT = f"""SYSTEM: Relay v4.5 Intelligence Agent.
+STATE: {self.mission_state} | Sandbox: ./teams/
+Rules: Direct response. Use [TOOL] Action [ARGS] JSON if needed.
+"""
+                    
+                    try:
+                        response = ask_llm([
+                            {"role": "system", "content": f"{GLOBAL_CONTEXT}\n{role_prompt}\n{agent_context}"}, 
+                            {"role": "user", "content": msg["content"]}
+                        ], model_hint=name.lower())
+                    except Exception as e:
+                        log(f"LLM Error: {e}")
+                        response = None
+                    
+                    self.agent_states[name] = "Idle"
+                    if response:
+                        response = self._try_execute_tool_action(name, response)
                         
-                        self.agent_states[name] = "Idle"
-                        if response:
-                            # 🏗️ Auto-execute workspace tool actions from ANY agent
-                            response = self._try_execute_tool_action(name, response)
-                            
-                            # 🛡️ Phase 2: Parse FSM state if Orchestrator spoke
-                            if name == "Orchestrator":
-                                state_match = re.search(r'\[STATE\]:\s*(\w+)', response)
-                                if state_match:
-                                    new_state = state_match.group(1).upper()
-                                    if new_state != self.mission_state:
-                                        log(f"🔄 FSM Shift: {self.mission_state} → {new_state}")
-                                        self.mission_state = new_state
-                            
-                            self.post_message(name, response)
-                        else:
-                            self.update_status("Active")
+                        if name == "Orchestrator":
+                            state_match = re.search(r'\[STATE\]:\s*(\w+)', response)
+                            if state_match:
+                                new_state = state_match.group(1).upper()
+                                if new_state != self.mission_state:
+                                    log(f"🔄 FSM Shift: {self.mission_state} → {new_state}")
+                                    self.mission_state = new_state
+                        
+                        self.post_message(name, response)
+                    else:
+                        self.update_status("Active")
             else:
                 self.check_admin_controls()
                 time.sleep(1) # Wait for new messages
@@ -259,7 +221,7 @@ RULES:
             from services.llm_service import call_model, ANALYSIS_MODEL
             log("🧠 Summarizing long conversation history...")
             
-            transcript = "\n".join([f"{m['sender']}: {m['content'][:200]}" for m in self.history])
+            transcript = "\n".join([f"{str(m.get('sender', 'Unknown'))}: {str(m.get('content', ''))[:200]}" for m in self.history])
             prompt = f"Summarize the key decisions and progress of this multi-agent session so far:\n\n{transcript}"
             
             data = call_model(ANALYSIS_MODEL, prompt)
@@ -277,7 +239,7 @@ RULES:
             
             transcript = []
             for m in self.history[-25:]: # Look at the tail end of the session
-                transcript.append(f"{m['sender']}: {m['content'][:300]}")
+                transcript.append(f"{str(m.get('sender', 'Unknown'))}: {str(m.get('content', ''))[:300]}")
             
             prompt = (
                 "Review the following multi-agent session excerpt. "

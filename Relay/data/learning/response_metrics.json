@@ -1,12 +1,12 @@
 {
   "qwen2.5:7b-instruct-q4_K_M": {
-    "total_calls": 55,
-    "total_latency": 2355.1699999999996,
-    "success_count": 52,
+    "total_calls": 59,
+    "total_latency": 2404.21,
+    "success_count": 56,
     "fail_count": 3,
-    "avg_latency": 42.82,
-    "success_rate": 0.945,
-    "last_used": "2026-03-11T14:31:45.610317"
+    "avg_latency": 40.75,
+    "success_rate": 0.949,
+    "last_used": "2026-04-03T16:41:59.428744"
   },
   "model_a": {
     "total_calls": 4,

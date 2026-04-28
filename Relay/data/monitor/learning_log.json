@@ -672,5 +672,45 @@
       "error_msg": "HTTPConnectionPool(host='localhost', port=56155): Max retries exceeded with url: /session/ff82145e8d46dad8d3dc786970797a82/element (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=56155): Failed to establish a new connection: [WinError 10061] No connection could be made because t",
       "timestamp": "2026-03-11T17:38:10.340759"
     }
+  },
+  {
+    "timestamp": "2026-03-13T17:42:41.082661",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-89 (run_talktime_automation)",
+      "error_type": "MaxRetryError",
+      "error_msg": "HTTPConnectionPool(host='localhost', port=59645): Max retries exceeded with url: /session/4ce8f9d15bc89bd2d49695e80157c825/element (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=59645): Failed to establish a new connection: [WinError 10061] No connection could be made because t",
+      "timestamp": "2026-03-13T17:42:41.082219"
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:05:18.688117",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-7 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-24T13:05:18.678977"
+    }
+  },
+  {
+    "timestamp": "2026-04-03T16:42:52.259202",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-03T16:44:55.487067",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
   }
 ]

@@ -2,6 +2,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
 import os
+from webdriver_manager.chrome import ChromeDriverManager
 
 import psutil
 from core.logger import log
@@ -71,14 +72,27 @@ def cleanup_orphans():
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             pass
 
-def create_driver(chromedriver_path, headless=True, download_dir=None):
+def create_driver(chromedriver_path=None, headless=True, download_dir=None):
     """
     Creates an optimized Chrome driver instance after cleaning orphans.
+    Automatically manages ChromeDriver version if path is not provided or invalid.
     """
     try:
         cleanup_orphans()
     except: pass
     
     options = get_optimized_chrome_options(headless, download_dir)
-    service = Service(chromedriver_path)
-    return webdriver.Chrome(service=service, options=options)
+    
+    try:
+        # Try to use the manager first to ensure version compatibility
+        log("🚀 Initializing ChromeDriver via Manager...")
+        driver_path = ChromeDriverManager().install()
+        service = Service(driver_path)
+        return webdriver.Chrome(service=service, options=options)
+    except Exception as e:
+        log(f"⚠️ Manager failed: {e}. Falling back to provided path: {chromedriver_path}")
+        if chromedriver_path and os.path.exists(chromedriver_path):
+            service = Service(chromedriver_path)
+            return webdriver.Chrome(service=service, options=options)
+        else:
+            raise Exception("Could not initialize ChromeDriver: Manager failed and no valid local path provided.")

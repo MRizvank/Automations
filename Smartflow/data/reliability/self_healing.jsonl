@@ -12,3 +12,5 @@
 {"timestamp": "2026-03-10T15:45:12.933607", "component": "bot", "operation": "ai_chat", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}
 {"timestamp": "2026-03-10T15:50:40.325788", "component": "bot", "operation": "ai_chat", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}
 {"timestamp": "2026-03-10T15:50:42.359021", "component": "bot", "operation": "ai_chat", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-03-13T13:49:43.535374", "component": "test", "operation": "retry", "error_type": "RuntimeError", "healing_action": "log_for_review", "success": false}
+{"timestamp": "2026-04-28T10:10:14.106369", "component": "main", "operation": "start_scheduler", "error_type": "TypeError", "healing_action": "log_for_review", "success": false}

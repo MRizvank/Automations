@@ -106,5 +106,29 @@
       "implementation_complexity": "medium",
       "recommended_action": "Evaluate existing content automation tools and consider integrating AI-driven solutions to streamline workflows."
     }
+  },
+  {
+    "id": 1775214719,
+    "created_at": "2026-04-03T16:41:59.429688",
+    "status": "approved",
+    "data": {
+      "top_trend": "AI in Education",
+      "technical_relevance_to_relay": "Low, primarily educational focus.",
+      "business_opportunity": "Potential for AI-driven automation tools in educational settings.",
+      "implementation_complexity": "low",
+      "recommended_action": "Monitor trends and consider integrating AI education tools if relevant."
+    }
+  },
+  {
+    "id": 1775214768,
+    "created_at": "2026-04-03T16:42:48.952077",
+    "status": "approved",
+    "data": {
+      "top_trend": "AI in Education",
+      "technical_relevance_to_relay": "Low, primarily educational focus.",
+      "business_opportunity": "Potential for AI-driven automation tools in educational settings.",
+      "implementation_complexity": "low",
+      "recommended_action": "Monitor trends and consider integrating AI education tools if relevant."
+    }
   }
 ]

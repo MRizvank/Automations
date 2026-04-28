@@ -3,10 +3,12 @@ import time
 from core.runner import run_daily_talktime
 from jobs.report_job import run_weekly_talktime_summary, run_monthly_talktime_summary
 from core.logger import log
+from jobs.whatsapp_job import run_whatsapp_image_job
 
 def start_scheduler():
     # Midday
     schedule.every().day.at("12:35").do(run_daily_talktime)
+    schedule.every().day.at("09:00").do(run_whatsapp_image_job)
 
     # Afternoon
     schedule.every().day.at("15:35").do(run_daily_talktime)

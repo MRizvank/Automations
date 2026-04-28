@@ -1,52 +1,19 @@
 # agents/critic.py
 
-import requests
-import json
-import re
-
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "qwen2.5:7b"
-
-
-def extract_json(text: str):
-    match = re.search(r"\{.*\}", text, re.DOTALL)
-    if match:
-        return json.loads(match.group())
-    return text
+from services.llm_service import ask_llm
 
 
 def review_execution(result):
+    print(f"🧐 Reviewing result: {str(result)[:100]}...")
 
-    print("🧠 Sending execution result to Critic LLM...")
-    print("Execution Result:", result)
+    try:
+        response = ask_llm([
+            {"role": "system", "content": "You are a backend QA reviewer. Analyze the execution result and suggest next action."},
+            {"role": "user", "content": str(result)}
+        ], model_hint="critic")
 
-    response = requests.post(
-        OLLAMA_URL,
-        json={
-            "model": MODEL,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": "You are a backend QA reviewer. Analyze the execution result and suggest next action in JSON format."
-                },
-                {
-                    "role": "user",
-                    "content": str(result)
-                }
-            ],
-            "temperature": 0.2,
-            "stream": False  # 🔥 IMPORTANT
-        },
-        timeout=120
-    )
+        return response or "Critique failed."
 
-    response.raise_for_status()
-
-    data = response.json()
-
-    content = data["message"]["content"]
-
-    print("📥 Critic Raw Output:")
-    print(content)
-
-    return content
+    except Exception as e:
+        print(f"❌ Critic failed: {e}")
+        return str(e)

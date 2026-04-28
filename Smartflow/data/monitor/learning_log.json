@@ -1,859 +1,5 @@
 [
   {
-    "timestamp": "2026-02-27T16:10:55.708337",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:12:59.012856",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:15:02.447122",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:17:05.756278",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:19:09.142225",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:21:12.876249",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:23:16.306245",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:27:21.410157",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:37:06.868195",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:39:08.794705",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:56:32.382911",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 65
-    }
-  },
-  {
-    "timestamp": "2026-02-27T16:58:35.888277",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-02-27T17:24:05.739906",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "degraded",
-      "score": 55
-    }
-  },
-  {
-    "timestamp": "2026-02-27T17:26:08.931106",
-    "type": "tier_change",
-    "details": {
-      "from": "degraded",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-27T17:28:12.038835",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 80
-    }
-  },
-  {
-    "timestamp": "2026-02-27T17:30:15.832992",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-27T17:50:36.888360",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "degraded",
-      "score": 55
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:31:18.194607",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:31:18.194374"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:31:18.213495",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:31:18.206030"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:31:18.246528",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-27T18:31:18.239058"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:33:03.392195",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:33:03.384819"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:33:03.409659",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:33:03.402245"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:33:03.439005",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-27T18:33:03.431945"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:33:40.106096",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:33:40.089394"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:33:40.162181",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:33:40.138530"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:33:40.201093",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-27T18:33:40.193240"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:35:23.805193",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:35:23.779196"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:35:23.842159",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:35:23.834328"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:35:23.872345",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-27T18:35:23.864167"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:35:40.041914",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "qwen2.5:7b-instruct-q4_K_M",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-27T18:35:40.033364"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:39:30.278965",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:39:30.278731"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:39:30.296577",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:39:30.289652"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:39:30.327558",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-27T18:39:30.319439"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:40:23.264542",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:40:23.264282"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:40:23.296558",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-27T18:40:23.289470"
-    }
-  },
-  {
-    "timestamp": "2026-02-27T18:40:23.324593",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-27T18:40:23.317441"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T11:48:14.226186",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-28T11:50:17.521195",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-28T11:56:24.696431",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-28T11:58:28.295418",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 80
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:04:37.935046",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "degraded",
-      "score": 55
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:04:40.626038",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "qwen2.5:7b-instruct-q4_K_M",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T12:04:40.617987"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:06:42.451519",
-    "type": "tier_change",
-    "details": {
-      "from": "degraded",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:11:19.031068",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:11:19.021239"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:11:19.051596",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:11:19.043973"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:11:19.083863",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T12:11:19.075705"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:12:50.430086",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:13:18.857681",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:13:18.846692"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:13:18.878698",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:13:18.870864"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:13:18.917943",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T12:13:18.907259"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:14:06.341969",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:14:06.333113"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:14:06.361186",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:14:06.353397"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:14:06.394543",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T12:14:06.385847"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:14:36.126336",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_guard",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 3 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:14:36.118231"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:14:36.145096",
-    "type": "reliability_failure",
-    "details": {
-      "component": "test_partial",
-      "operation": "iteration_overflow",
-      "error_type": "IterationLimitExceeded",
-      "error_msg": "Reached 1 iterations in 0.0s",
-      "timestamp": "2026-02-28T12:14:36.137836"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:14:36.175435",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "test_model",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T12:14:36.167729"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:14:53.927572",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:41:18.106482",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "qwen2.5:7b-instruct-q4_K_M",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T12:41:18.103474"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T12:58:30.913806",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-28T13:00:32.699362",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-28T14:24:09.541366",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "qwen2.5:7b-instruct-q4_K_M",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T14:24:09.538563"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T14:27:47.888039",
-    "type": "llm_slow_response",
-    "details": {
-      "model": "qwen2.5:7b-instruct-q4_K_M",
-      "action_taken": "recommended_model_switch",
-      "timestamp": "2026-02-28T14:27:47.887231"
-    }
-  },
-  {
-    "timestamp": "2026-02-28T16:22:00.124552",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 65
-    }
-  },
-  {
-    "timestamp": "2026-02-28T16:24:03.495569",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-28T16:28:08.454442",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-02-28T16:30:11.735849",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 100
-    }
-  },
-  {
-    "timestamp": "2026-02-28T16:57:52.261339",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 65
-    }
-  },
-  {
-    "timestamp": "2026-02-28T17:01:56.179574",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-02-28T17:06:00.081710",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "degraded",
-      "score": 55
-    }
-  },
-  {
-    "timestamp": "2026-02-28T17:08:02.034618",
-    "type": "tier_change",
-    "details": {
-      "from": "degraded",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-03-09T15:17:11.551523",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-03-09T15:27:22.048121",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 65
-    }
-  },
-  {
-    "timestamp": "2026-03-09T15:29:27.313669",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 80
-    }
-  },
-  {
-    "timestamp": "2026-03-09T17:24:34.221377",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-03-09T17:26:37.990990",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-03-09T17:28:43.421540",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "degraded",
-      "score": 55
-    }
-  },
-  {
-    "timestamp": "2026-03-09T17:32:51.704498",
-    "type": "tier_change",
-    "details": {
-      "from": "degraded",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-03-09T17:36:57.599962",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 95
-    }
-  },
-  {
-    "timestamp": "2026-03-10T15:21:58.692386",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "degraded",
-      "score": 55
-    }
-  },
-  {
-    "timestamp": "2026-03-10T15:24:02.218648",
-    "type": "tier_change",
-    "details": {
-      "from": "degraded",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-03-10T15:45:12.963017",
-    "type": "reliability_failure",
-    "details": {
-      "component": "bot",
-      "operation": "ai_chat",
-      "error_type": "TypeError",
-      "error_msg": "string indices must be integers, not 'str'",
-      "timestamp": "2026-03-10T15:45:12.962488"
-    }
-  },
-  {
-    "timestamp": "2026-03-10T15:50:42.393780",
-    "type": "reliability_failure",
-    "details": {
-      "component": "bot",
-      "operation": "ai_chat",
-      "error_type": "TypeError",
-      "error_msg": "string indices must be integers, not 'str'",
-      "timestamp": "2026-03-10T15:50:42.386069"
-    }
-  },
-  {
-    "timestamp": "2026-03-12T15:56:22.923181",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-03-12T16:04:52.754393",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-03-12T16:08:57.671836",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-03-12T16:11:00.919394",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-03-12T16:19:09.394338",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-03-12T16:21:33.437789",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
-    "timestamp": "2026-03-12T16:35:48.140872",
-    "type": "tier_change",
-    "details": {
-      "from": "optimal",
-      "to": "moderate",
-      "score": 70
-    }
-  },
-  {
-    "timestamp": "2026-03-12T16:39:53.366638",
-    "type": "tier_change",
-    "details": {
-      "from": "moderate",
-      "to": "optimal",
-      "score": 85
-    }
-  },
-  {
     "timestamp": "2026-03-12T17:04:16.675215",
     "type": "tier_change",
     "details": {
@@ -1004,6 +150,1699 @@
       "from": "moderate",
       "to": "optimal",
       "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T12:57:17.645491",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T13:49:43.815977",
+    "type": "reliability_failure",
+    "details": {
+      "component": "test_guard",
+      "operation": "iteration_overflow",
+      "error_type": "IterationLimitExceeded",
+      "error_msg": "Reached 3 iterations in 0.0s",
+      "timestamp": "2026-03-13T13:49:43.807887"
+    }
+  },
+  {
+    "timestamp": "2026-03-13T13:49:43.840652",
+    "type": "reliability_failure",
+    "details": {
+      "component": "test_partial",
+      "operation": "iteration_overflow",
+      "error_type": "IterationLimitExceeded",
+      "error_msg": "Reached 1 iterations in 0.0s",
+      "timestamp": "2026-03-13T13:49:43.832186"
+    }
+  },
+  {
+    "timestamp": "2026-03-13T13:49:43.883872",
+    "type": "llm_slow_response",
+    "details": {
+      "model": "test_model",
+      "action_taken": "recommended_model_switch",
+      "timestamp": "2026-03-13T13:49:43.873004"
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:06:14.288839",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:08:17.092174",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:31:03.124405",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:35:07.924585",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:37:11.129439",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:41:15.761508",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 100
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:43:19.176239",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:45:37.162263",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 80
+    }
+  },
+  {
+    "timestamp": "2026-03-13T14:53:12.390199",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T15:11:30.120024",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-03-13T15:13:31.995091",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T15:15:33.831638",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-13T15:19:37.514171",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T15:39:56.162740",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-13T15:48:03.603254",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-13T16:04:18.381576",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-13T16:08:22.018620",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-14T15:53:57.946320",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "MaxRetryError",
+      "error_msg": "HTTPConnectionPool(host='localhost', port=51527): Max retries exceeded with url: /session/6fe5a67a50532e536c6221d4f0d07d4b/refresh (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=51527): Failed to establish a new connection: [WinError 10061] No connection could be made because t",
+      "timestamp": "2026-03-14T15:53:57.932399"
+    }
+  },
+  {
+    "timestamp": "2026-03-18T17:35:55.287203",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-291 (run_talktime_automation)",
+      "error_type": "MaxRetryError",
+      "error_msg": "HTTPConnectionPool(host='localhost', port=51183): Max retries exceeded with url: /session/5e805317ddfe7d349aee5794adc4af9a/refresh (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=51183): Failed to establish a new connection: [WinError 10061] No connection could be made because t",
+      "timestamp": "2026-03-18T17:35:55.276468"
+    }
+  },
+  {
+    "timestamp": "2026-03-19T15:58:21.794497",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-19T16:00:24.962591",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-19T16:04:30.366814",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-19T16:10:37.480636",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-19T16:33:00.907201",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-19T16:37:06.184906",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-20T17:33:48.337680",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 95
+    }
+  },
+  {
+    "timestamp": "2026-03-23T14:33:04.875828",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-03-23T14:37:02.175925",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-23T14:58:32.751606",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-03-23T15:00:45.813947",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-23T15:39:19.548564",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-9 (run_talktime_automation)",
+      "error_type": "ProtocolError",
+      "error_msg": "('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))",
+      "timestamp": "2026-03-23T15:39:19.538897"
+    }
+  },
+  {
+    "timestamp": "2026-03-23T17:34:07.036101",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "ProtocolError",
+      "error_msg": "('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))",
+      "timestamp": "2026-03-23T17:34:07.035349"
+    }
+  },
+  {
+    "timestamp": "2026-03-23T18:17:29.519109",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-03-23T22:50:28.874433",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 80
+    }
+  },
+  {
+    "timestamp": "2026-03-24T12:49:52.617178",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-24T12:49:52.607275"
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:01:48.177148",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-20 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-24T13:01:48.167889"
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:10:40.720282",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-24T13:10:40.719819"
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:13:50.030374",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:20:26.396846",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:49:02.977028",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:51:05.957024",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:53:08.914853",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:55:12.092947",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T13:57:15.012575",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:01:20.337839",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:03:23.308752",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:05:26.402882",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:09:31.359147",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:11:34.205148",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:13:37.124102",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:15:40.179900",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:19:45.161161",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:21:48.228448",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:23:51.248450",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:25:54.197441",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:27:57.281689",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:36:05.932271",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:38:09.006978",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:42:14.089758",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:44:17.172939",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:52:25.807050",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:54:29.028231",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:56:32.087155",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-24T14:58:35.217826",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-03-24T15:12:50.368917",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-25T12:37:56.226675",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-16 (run_talktime_automation)",
+      "error_type": "Exception",
+      "error_msg": "Download timeout",
+      "timestamp": "2026-03-25T12:37:56.213380"
+    }
+  },
+  {
+    "timestamp": "2026-03-25T12:47:58.083211",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-26 (run_talktime_automation)",
+      "error_type": "Exception",
+      "error_msg": "Download timeout",
+      "timestamp": "2026-03-25T12:47:58.069332"
+    }
+  },
+  {
+    "timestamp": "2026-03-25T12:50:57.713814",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-30 (run_talktime_automation)",
+      "error_type": "Exception",
+      "error_msg": "Download timeout",
+      "timestamp": "2026-03-25T12:50:57.705552"
+    }
+  },
+  {
+    "timestamp": "2026-03-26T12:41:01.727849",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-26T12:41:01.727000"
+    }
+  },
+  {
+    "timestamp": "2026-03-26T12:42:57.056824",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-26T12:42:57.045723"
+    }
+  },
+  {
+    "timestamp": "2026-03-26T12:47:23.148218",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-10 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-26T12:47:23.127614"
+    }
+  },
+  {
+    "timestamp": "2026-03-26T12:53:04.706003",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "TimeoutException",
+      "error_msg": "Message: \n",
+      "timestamp": "2026-03-26T12:53:04.683318"
+    }
+  },
+  {
+    "timestamp": "2026-03-26T13:02:12.817565",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-03-30T17:54:14.931925",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "ProtocolError",
+      "error_msg": "('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))",
+      "timestamp": "2026-03-30T17:54:14.922219"
+    }
+  },
+  {
+    "timestamp": "2026-03-30T17:54:34.311716",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-9 (run_talktime_automation)",
+      "error_type": "MaxRetryError",
+      "error_msg": "HTTPConnectionPool(host='localhost', port=52190): Max retries exceeded with url: /session/81fc3c2428b05e95357f98e742de585a/url (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=52190): Failed to establish a new connection: [WinError 10061] No connection could be made because the t",
+      "timestamp": "2026-03-30T17:54:34.303423"
+    }
+  },
+  {
+    "timestamp": "2026-04-02T12:49:00.564497",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-02T12:59:14.717910",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-02T15:09:36.599486",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-02T15:15:44.547497",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-02T16:47:27.478688",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-02T16:55:37.403326",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-02T16:57:40.630593",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-02T17:33:32.755059",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-04T11:28:58.805274",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 40
+    }
+  },
+  {
+    "timestamp": "2026-04-04T11:31:02.375405",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-04T11:41:14.639849",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-04T11:47:22.806736",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-04T11:49:27.347223",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-04T11:53:33.242291",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-04T14:01:47.286897",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-04T14:05:52.199593",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-04T14:14:01.341032",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-04T14:16:19.309936",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-06T17:46:11.356031",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-07T12:46:24.286709",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-04-07T12:48:29.207508",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-07T12:56:40.205673",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-07T13:02:48.120000",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 100
+    }
+  },
+  {
+    "timestamp": "2026-04-07T15:47:07.216203",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-04-07T15:49:09.231878",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-07T16:16:06.220509",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-07T16:18:08.238950",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 100
+    }
+  },
+  {
+    "timestamp": "2026-04-07T17:41:08.003389",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-07T17:43:10.990379",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-07T18:18:43.225791",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-04-07T18:21:01.428275",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-08T15:09:25.864837",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-08T15:25:59.508697",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 95
+    }
+  },
+  {
+    "timestamp": "2026-04-08T16:41:55.979188",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 65
+    }
+  },
+  {
+    "timestamp": "2026-04-08T16:44:14.240323",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-09T12:47:49.318526",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "Exception",
+      "error_msg": "Download timeout",
+      "timestamp": "2026-04-09T12:47:49.309887"
+    }
+  },
+  {
+    "timestamp": "2026-04-09T14:31:14.167119",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-09T14:45:45.301215",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-09T16:07:22.253962",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-09T16:11:27.748658",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-09T16:46:05.320379",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-09T16:50:12.045799",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-15T15:52:11.521018",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "SessionNotCreatedException",
+      "error_msg": "Message: session not created: This version of ChromeDriver only supports Chrome version 145\nCurrent browser version is 147.0.7727.56 with binary path C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver",
+      "timestamp": "2026-04-15T15:52:11.510934"
+    }
+  },
+  {
+    "timestamp": "2026-04-15T15:54:09.360209",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-15T16:00:21.628919",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "SessionNotCreatedException",
+      "error_msg": "Message: session not created: This version of ChromeDriver only supports Chrome version 145\nCurrent browser version is 147.0.7727.56 with binary path C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver",
+      "timestamp": "2026-04-15T16:00:21.620300"
+    }
+  },
+  {
+    "timestamp": "2026-04-16T15:59:14.452968",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-16T16:09:24.819836",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T14:39:39.102294",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T14:41:41.974472",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-17T14:43:45.030327",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T14:45:48.049903",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-17T14:49:53.113606",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T14:51:56.356392",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-17T14:53:59.703305",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T16:04:49.562911",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T16:13:22.913677",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-17T16:17:27.686454",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T17:18:30.038152",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-17T17:24:37.350324",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-17T17:39:22.818766",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-17T17:41:26.073076",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-18T15:00:42.446474",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-18T15:02:45.603226",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-18T15:14:58.063785",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-20T14:15:08.650004",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-22T17:41:43.286995",
+    "type": "reliability_failure",
+    "details": {
+      "component": "global",
+      "operation": "thread_exception:Thread-8 (run_talktime_automation)",
+      "error_type": "ConnectionResetError",
+      "error_msg": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+      "timestamp": "2026-04-22T17:41:43.277164"
+    }
+  },
+  {
+    "timestamp": "2026-04-23T12:36:06.516220",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-23T12:40:32.154338",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-23T12:42:35.218655",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-23T13:49:00.229519",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-04-23T13:51:03.198166",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-23T14:01:18.214154",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-04-23T14:03:21.098979",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 100
+    }
+  },
+  {
+    "timestamp": "2026-04-23T14:07:25.917659",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 65
+    }
+  },
+  {
+    "timestamp": "2026-04-23T14:11:30.968946",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 100
+    }
+  },
+  {
+    "timestamp": "2026-04-28T10:10:14.129102",
+    "type": "reliability_failure",
+    "details": {
+      "component": "main",
+      "operation": "start_scheduler",
+      "error_type": "TypeError",
+      "error_msg": "start_scheduler() takes 0 positional arguments but 1 was given",
+      "timestamp": "2026-04-28T10:10:14.119826"
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:01:59.002547",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:04:01.920881",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:06:04.818881",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:14:14.150015",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:16:16.919600",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:32:37.135747",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:36:42.146623",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:38:45.497036",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:40:48.340670",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:42:52.258001",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:44:56.239816",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:46:59.386374",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 65
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:51:06.548062",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:53:10.742575",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 65
+    }
+  },
+  {
+    "timestamp": "2026-04-28T12:55:13.892660",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T13:01:21.039323",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T13:45:41.027072",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-04-28T13:47:45.361696",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T14:49:19.463423",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T14:57:30.324910",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T14:59:34.286831",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T15:03:40.187803",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T15:46:07.083305",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "degraded",
+      "score": 55
+    }
+  },
+  {
+    "timestamp": "2026-04-28T15:48:11.177925",
+    "type": "tier_change",
+    "details": {
+      "from": "degraded",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T16:00:50.790326",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T16:15:07.000454",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
+    }
+  },
+  {
+    "timestamp": "2026-04-28T16:17:09.912121",
+    "type": "tier_change",
+    "details": {
+      "from": "moderate",
+      "to": "optimal",
+      "score": 85
+    }
+  },
+  {
+    "timestamp": "2026-04-28T16:21:15.847820",
+    "type": "tier_change",
+    "details": {
+      "from": "optimal",
+      "to": "moderate",
+      "score": 70
     }
   }
 ]

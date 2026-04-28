@@ -1,19 +1,33 @@
 {
-  "generated_at": "2026-03-10T16:01:38.627124",
+  "generated_at": "2026-03-13T16:46:28.562288",
   "overall": {
     "error_rate": 0.0,
-    "avg_latency_ms": 7985.09,
-    "p95_latency_ms": 15078.23
+    "avg_latency_ms": 31245.52,
+    "p95_latency_ms": 51969.91
   },
   "per_component": {
+    "llm_service": {
+      "error_rate": 0.0,
+      "avg_latency_ms": 8004.0,
+      "p95_latency_ms": 12583,
+      "total_ops": 3
+    },
     "bot": {
       "error_rate": 0.0,
-      "avg_latency_ms": 7985.09,
-      "p95_latency_ms": 15078.23,
-      "total_ops": 2
+      "avg_latency_ms": 32759.14,
+      "p95_latency_ms": 51969.91,
+      "total_ops": 63
+    },
+    "web_tools": {
+      "error_rate": 0.0,
+      "avg_latency_ms": 5611.72,
+      "p95_latency_ms": 5611.72,
+      "total_ops": 1
     }
   },
-  "model_latency": {},
+  "model_latency": {
+    "qwen2.5:7b-instruct-q4_K_M": 8.0
+  },
   "tool_success_rates": {},
   "agent_steps": {},
   "cost_summary": {},

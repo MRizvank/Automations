@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-03-09T15:17:26.618028",
+  "generated_at": "2026-04-28T12:58:49.638042",
   "overall": {
     "error_rate": 0.0,
-    "avg_latency_ms": 27325.39,
-    "p95_latency_ms": 31598.49
+    "avg_latency_ms": 30696.2,
+    "p95_latency_ms": 31952.54
   },
   "per_component": {
     "bot": {
       "error_rate": 0.0,
-      "avg_latency_ms": 27325.39,
-      "p95_latency_ms": 31598.49,
-      "total_ops": 22
+      "avg_latency_ms": 30696.2,
+      "p95_latency_ms": 31952.54,
+      "total_ops": 112
     }
   },
   "model_latency": {},

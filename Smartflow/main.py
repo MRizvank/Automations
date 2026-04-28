@@ -5,6 +5,8 @@ import os
 import threading
 import io
 
+from jobs.whatsapp_job import run_whatsapp_image_job
+
 # Windows UTF-8 fix
 if sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', line_buffering=True)
@@ -14,7 +16,10 @@ from core.scheduler import start_scheduler
 from core.bot import start_bot
 from jobs.campaign_job import run_campaign_automation
 from jobs.talktime_job import run_talktime_automation
-from core.logger import log
+from core.logger import log, setup_global_logging
+
+# Enable Comprehensive Logging
+setup_global_logging()
 
 # 🔥 NEW IMPORT
 from agents.agent_loop import run_agent
@@ -24,16 +29,10 @@ from core.reliability import install_global_exception_handler, structured_log, s
 from core.error_handler import handle_exception
 
 
-# ==========================================
-# INSTALL GLOBAL SAFETY NET
-# ==========================================
 
 install_global_exception_handler()
 
 
-# ==========================================
-# GLOBAL SHUTDOWN FLAG
-# ==========================================
 
 shutdown_event = threading.Event()
 
@@ -95,7 +94,7 @@ def main():
         if args.mode == "scheduler":
             log("🚀 Starting Relay Scheduler...")
             safe_execute(
-                start_scheduler,
+                start_scheduler,run_whatsapp_image_job,
                 component="main",
                 operation="start_scheduler",
                 max_retries=1,

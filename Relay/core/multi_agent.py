@@ -13,9 +13,11 @@ class MultiAgentSystem:
     def __init__(self, profiles_path="agents/profiles"):
         self.blackboard = queue.Queue()
         self.history = []
+        self._history_lock = threading.Lock()  # Guard history reads/writes
         self.summary = "" # Compressed context for long sessions
         self.agents = {}
         self.is_running = False
+        self._session_token = 0  # Incremented on each start() — lets old threads self-terminate
         self.profiles_path = profiles_path
         self.lock = threading.Lock() # For sequential LLM access
         self.session_id = time.strftime("%Y%m%d_%H%M%S")
@@ -50,8 +52,8 @@ class MultiAgentSystem:
 
     def post_message(self, sender, content):
         msg = {"sender": sender, "content": content, "timestamp": time.time(), "readable_time": time.ctime()}
-        self.blackboard.put(msg)
-        self.history.append(msg)
+        with self._history_lock:
+            self.history.append(msg)
         log(f"📩 [{sender}]: {content[:100]}...")
         
         # Send update to Telegram if callback is set
@@ -66,28 +68,31 @@ class MultiAgentSystem:
                 
         self.save_session()
 
-    def agent_loop(self, name):
+    def agent_loop(self, name, session_token):
+        """Agent loop bound to a session_token — auto-exits if a new session starts."""
         role_prompt = self.agents[name]
-        log(f"🤖 Agent {name} started.")
+        log(f"🤖 Agent {name} started (token={session_token}).")
         
         # Each thread keeps track of its own offset in the history
-        self.current_offset[name] = 0
+        local_offset = 0
         
-        while self.is_running:
-            offset = self.current_offset.get(name, 0)
-            if offset < len(self.history):
-                msg = self.history[offset]
-                self.current_offset[name] += 1
+        while self.is_running and self._session_token == session_token:
+            with self._history_lock:
+                history_len = len(self.history)
+                msg = self.history[local_offset] if local_offset < history_len else None
+
+            if msg is not None:
+                local_offset += 1
                 
-                if len(self.history) > 25 and not self.summary:
+                # Safety brakes
+                if history_len > 25 and not self.summary:
                     self.summarize_history()
                 
-                if len(self.history) > 50: # Hard brake even with summary
+                if history_len > 50:
                     log("🛑 Safety Brake: MAS History extremely long. Stopping.")
                     self.stop()
                     break
 
-                # Decision logic: Only talk if named
                 content = msg["content"].lower()
                 sender = msg["sender"]
                 
@@ -100,26 +105,29 @@ class MultiAgentSystem:
                     
                 should_respond = (name.lower() in content) or ("all:" in content)
                 
-                # Orchestrator should lead if User speaks and no one else is mentioned
+                # Orchestrator leads when User speaks and no other agent is named
                 if sender == "User" and name == "Orchestrator":
                     agent_names = [a.lower() for a in self.agents.keys() if a != "Orchestrator"]
                     if not any(a in content for a in agent_names):
                         should_respond = True
                 
                 if should_respond:
-                    # Throttle stampede locally
                     import random
                     time.sleep(random.uniform(0.1, 1.0))
                     
                     # Sequential access to LLM to prevent local timeouts
                     with self.lock:
+                        # Re-check session token inside lock — session may have changed while waiting
+                        if self._session_token != session_token:
+                            log(f"⚠️ Agent {name} session expired while waiting for LLM lock. Exiting.")
+                            return
+
                         self.agent_states[name] = "Thinking..."
                         self.update_status("Processing")
                         log(f"🧠 Agent {name} is thinking...")
                         
                         agent_context = ""
                         if name == "Researcher":
-                            # Researcher always checks the vector store for context
                             try:
                                 search_results = store.search(msg["content"], top_n=3)
                                 if search_results:
@@ -127,22 +135,15 @@ class MultiAgentSystem:
                             except Exception as e:
                                 log(f"Search error for Researcher: {e}")
                         
-                        GLOBAL_CONTEXT = f"""
-SYSTEM: You are an agent within the 'Relay v4.0' Intelligence Engine.
+                        GLOBAL_CONTEXT = f"""SYSTEM: You are an agent within the 'Relay v4.0' Intelligence Engine.
 MISSION STATE: {self.mission_state}
 Workspace: ./teams/ (full CRUD access).
 RULES:
-- REASONING CAP: Analysis must be under 200 tokens. No long narratives. 
+- REASONING CAP: Analysis must be under 200 tokens. No long narratives.
 - FORMAT: [Reasoning] <concise reasoning> [TOOL]: <name> [ARGS]: <json>
-- WEB DISCIPLINE: 
-    - Generic queries rejected. Must include domain, product, keywords.
-    - Max 2 searches per task. Escalate to Researcher if failing.
-- DEVELOPER DISCIPLINE: 
-    - Must verify tool output before next action.
-    - Mandatory state: "Content Valid" or "Content Invalid — Retrying".
-- RAG DISCIPLINE:
-    - Index only validated content via ws_rag_index (length > 1500 + relevance_confirmed=True).
-"""
+- WEB DISCIPLINE: Generic queries rejected. Must include domain, product, keywords. Max 2 searches per task.
+- DEVELOPER DISCIPLINE: Must verify tool output before next action.
+- RAG DISCIPLINE: Index only validated content via ws_rag_index (length > 1500 + relevance_confirmed=True)."""
                         
                         full_prompt = f"{GLOBAL_CONTEXT}\n\nROLE PROFILE:\n{role_prompt}\n{agent_context}"
                         if self.summary:
@@ -158,11 +159,10 @@ RULES:
                             response = None
                         
                         self.agent_states[name] = "Idle"
+
                         if response:
-                            # 🏗️ Auto-execute workspace tool actions from ANY agent
                             response = self._try_execute_tool_action(name, response)
                             
-                            # 🛡️ Phase 2: Parse FSM state if Orchestrator spoke
                             if name == "Orchestrator":
                                 state_match = re.search(r'\[STATE\]:\s*(\w+)', response)
                                 if state_match:
@@ -173,10 +173,11 @@ RULES:
                             
                             self.post_message(name, response)
                         else:
+                            # LLM failed — mark agent idle but keep system active
                             self.update_status("Active")
             else:
                 self.check_admin_controls()
-                time.sleep(1) # Wait for new messages
+                time.sleep(1)  # Wait for new messages
 
     def check_admin_controls(self):
         control_file = "data/admin_control.json"
@@ -200,20 +201,33 @@ RULES:
                 pass
 
     def start(self, goal=None):
-        """Reset and start the system."""
+        """Reset and start the system. Bumps session_token so old threads self-terminate."""
         if self.is_running:
             log("⚠️ MAS already running. Stopping previous session...")
             self.stop()
-            time.sleep(2)
+            time.sleep(2)  # Give old threads time to see is_running=False
 
-        self.history = []
+        with self._history_lock:
+            self.history = []
         self.summary = ""
+        self.current_offset = {}
         self.is_running = True
-        self.web_search_count = 0  # Reset for new session
-        log(f"🚀 MAS Session {self.session_id} Initialized.")
+        self.web_search_count = 0
+        self.mission_state = "INIT"
+        self.session_id = time.strftime("%Y%m%d_%H%M%S")  # Fresh session ID
+        self._session_token += 1  # Invalidate any lingering threads from the old session
+        token = self._session_token
+
+        log(f"🚀 MAS Session {self.session_id} Initialized (token={token}).")
         
         for name in self.agents:
-            threading.Thread(target=self.agent_loop, args=(name,), daemon=True).start()
+            self.agent_states[name] = "Idle"
+            threading.Thread(
+                target=self.agent_loop,
+                args=(name, token),
+                daemon=True,
+                name=f"mas-{name.lower()}-{token}"
+            ).start()
             
         if goal:
             self.post_message("User", goal)
@@ -226,8 +240,11 @@ RULES:
         filename = f"session_{self.session_id}.json"
         path = os.path.join(self.sessions_dir, filename)
         try:
+            # Snapshot history under lock to prevent concurrent-modification crash
+            with self._history_lock:
+                snapshot = list(self.history)
             with open(path, "w", encoding="utf-8") as f:
-                json.dump(self.history, f, indent=4)
+                json.dump(snapshot, f, indent=4)
             if final:
                 log(f"💾 Session {self.session_id} saved for long-term improvement.")
                 threading.Thread(target=self.analyze_session, daemon=True).start()
@@ -242,7 +259,9 @@ RULES:
             from services.llm_service import call_model, ANALYSIS_MODEL
             log("🧠 Summarizing long conversation history...")
             
-            transcript = "\n".join([f"{m['sender']}: {m['content'][:200]}" for m in self.history])
+            with self._history_lock:
+                snapshot = list(self.history)
+            transcript = "\n".join([f"{m['sender']}: {m['content'][:200]}" for m in snapshot])
             prompt = f"Summarize the key decisions and progress of this multi-agent session so far:\n\n{transcript}"
             
             data = call_model(ANALYSIS_MODEL, prompt)
@@ -258,9 +277,10 @@ RULES:
             from services.llm_service import call_model, ANALYSIS_MODEL
             from memory.vector_store import store
             
-            transcript = []
-            for m in self.history[-25:]: # Look at the tail end of the session
-                transcript.append(f"{m['sender']}: {m['content'][:300]}")
+            with self._history_lock:
+                snapshot = list(self.history[-25:])  # Snapshot tail end safely
+            
+            transcript = [f"{m['sender']}: {m['content'][:300]}" for m in snapshot]
             
             prompt = (
                 "Review the following multi-agent session excerpt. "
@@ -293,7 +313,11 @@ RULES:
             if not tool_match:
                 return response
 
+            # BUG FIX: extract tool_name from match BEFORE using it
+            tool_name = tool_match.group(1).strip()
+
             if tool_name not in WORKSPACE_TOOLS:
+                log(f"⚠️ [{agent_name}] Unknown tool requested: {tool_name}")
                 return response + f"\n\n⚠️ Unknown tool: {tool_name}"
 
             # 🛡️ Loop Prevention: Max 2 web searches

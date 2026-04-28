@@ -32,8 +32,8 @@
     "error_type": "RuntimeError",
     "context": "transient",
     "resolution": null,
-    "frequency": 10,
-    "last_seen": "2026-02-28T12:14:35.955739"
+    "frequency": 11,
+    "last_seen": "2026-03-13T13:49:43.540564"
   },
   {
     "timestamp": "2026-02-27T18:31:22.770068",
@@ -41,8 +41,8 @@
     "error_type": "TestError",
     "context": "test context",
     "resolution": "restart",
-    "frequency": 10,
-    "last_seen": "2026-02-28T12:14:39.608975"
+    "frequency": 11,
+    "last_seen": "2026-03-13T13:49:49.343534"
   },
   {
     "timestamp": "2026-03-10T15:45:10.913288",
@@ -52,5 +52,13 @@
     "resolution": null,
     "frequency": 4,
     "last_seen": "2026-03-10T15:50:42.367889"
+  },
+  {
+    "timestamp": "2026-04-28T10:10:14.116897",
+    "agent": "main",
+    "error_type": "TypeError",
+    "context": "start_scheduler() takes 0 positional arguments but 1 was given",
+    "resolution": null,
+    "frequency": 1
   }
 ]
